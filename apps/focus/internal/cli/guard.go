@@ -24,6 +24,7 @@ var interactiveCommands = map[string]bool{
 	"focus":                    true, // TUI dashboard
 	"focus bulk delete":        true, // typed "yes" confirmation
 	"focus chat":               true, // stdin chat loop
+	"focus config reset":       true, // y/N confirmation
 	"focus config":             true, // gum configuration prompts
 	"focus edit":               true, // huh edit form
 	"focus edit-wizard":        true, // huh edit form
@@ -31,9 +32,11 @@ var interactiveCommands = map[string]bool{
 	"focus filter":             true, // gum task filter
 	"focus interactive":        true, // gum task creation
 	"focus journal new":        true, // line-by-line entry input
+	"focus mcp-server":         true, // stdio MCP server runs for the client session
 	"focus notes":              true, // opens $EDITOR
 	"focus remove":             true, // y/N confirmation
 	"focus simple-interactive": true, // stdin task creation
+	"focus template delete":    true, // y/N confirmation
 	"focus unified":            true, // TUI dashboard
 	"focus wizard":             true, // huh task form
 }
