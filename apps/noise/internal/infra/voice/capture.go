@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kyanite/noise/internal/logging"
 	"github.com/gen2brain/malgo"
+	"github.com/kyanite/noise/internal/logging"
 )
 
 // Common errors for audio capture

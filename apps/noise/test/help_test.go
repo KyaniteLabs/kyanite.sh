@@ -3,8 +3,8 @@ package noise
 import (
 	"testing"
 
-	"github.com/kyanite/noise/internal/ui/editor"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/ui/editor"
 )
 
 // TestHelpPaneModelCreation tests help pane model creation

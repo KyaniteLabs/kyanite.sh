@@ -18,7 +18,7 @@ func main() {
 	case "focus":
 		focusMain()
 	default:
-			charmlog.Fatal("unknown app", "app", app)
+		charmlog.Fatal("unknown app", "app", app)
 	}
 }
 
@@ -29,6 +29,6 @@ func focusMain() {
 	cmd.Stderr = os.Stderr
 	cmd.Stdin = os.Stdin
 	if err := cmd.Run(); err != nil {
-			charmlog.Fatal("failed to run focus", "err", err)
+		charmlog.Fatal("failed to run focus", "err", err)
 	}
 }

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kyanite/noise/internal/ui"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/ui"
 )
 
 // TestNewMenuModelBasic ensures the menu model constructs and exposes a title when width is unset.

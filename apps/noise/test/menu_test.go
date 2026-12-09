@@ -3,8 +3,8 @@ package noise
 import (
 	"testing"
 
-	"github.com/kyanite/noise/internal/ui"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/ui"
 )
 
 // TestMenuModelCreation tests menu model creation

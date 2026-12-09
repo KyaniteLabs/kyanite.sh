@@ -5,13 +5,13 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kyanite/design/icons"
-	"github.com/kyanite/noise/internal/theme"
-	"github.com/kyanite/noise/internal/ui/dimension"
 	"github.com/charmbracelet/bubbles/textinput"
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/design/icons"
+	"github.com/kyanite/noise/internal/theme"
+	"github.com/kyanite/noise/internal/ui/dimension"
 )
 
 // HelpPaneModel displays keyboard shortcuts and help information

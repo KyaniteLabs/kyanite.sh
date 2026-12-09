@@ -365,11 +365,11 @@ func TestEngine_AddSubtask(t *testing.T) {
 			wantErr:     false,
 		},
 		{
-			name:        "empty description",
-			parentID:    addedParent.ID,
-			description: "",
-			priority:    "low",
-			wantErr:     true,
+			name:          "empty description",
+			parentID:      addedParent.ID,
+			description:   "",
+			priority:      "low",
+			wantErr:       true,
 			errorContains: "subtask description cannot be empty",
 		},
 		{
@@ -510,7 +510,7 @@ func TestEngine_RestoreTask(t *testing.T) {
 	}
 
 	// Verify task is restored
-restoredTask, err := engine.GetTask(originalTask.ID)
+	restoredTask, err := engine.GetTask(originalTask.ID)
 	if err != nil {
 		t.Errorf("Failed to get restored task: %v", err)
 	}
@@ -560,7 +560,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 		verifyFunc    func(models.Task, models.Task) error
 	}{
 		{
-			name: "update description",
+			name:   "update description",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Description = "Updated description"
@@ -575,7 +575,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			},
 		},
 		{
-			name: "update priority",
+			name:   "update priority",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Priority = "high"
@@ -590,7 +590,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			},
 		},
 		{
-			name: "update status",
+			name:   "update status",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Status = "completed"
@@ -605,7 +605,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			},
 		},
 		{
-			name: "update categories",
+			name:   "update categories",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Categories = []string{"work", "urgent"}
@@ -620,7 +620,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			},
 		},
 		{
-			name: "preserve created at",
+			name:   "preserve created at",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Description = "Updated with preserved created at"
@@ -638,7 +638,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			},
 		},
 		{
-			name: "update non-existent task",
+			name:   "update non-existent task",
 			taskID: "non-existent-id",
 			updateFunc: func(t models.Task) models.Task {
 				t.Description = "This should fail"
@@ -648,7 +648,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			errorContains: "not found",
 		},
 		{
-			name: "update with deadline",
+			name:   "update with deadline",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Deadline = time.Now().Add(24 * time.Hour)
@@ -663,7 +663,7 @@ func TestEngine_UpdateTask(t *testing.T) {
 			},
 		},
 		{
-			name: "update notes",
+			name:   "update notes",
 			taskID: originalTask.ID,
 			updateFunc: func(t models.Task) models.Task {
 				t.Notes = "Updated notes content"

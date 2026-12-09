@@ -27,15 +27,15 @@ func (s *stubProvider) GetInspirationCards(ctx context.Context, query string, op
 	return &SearchResult{Cards: []Card{}, Total: 0, Query: query}, nil
 }
 
-// Types replacing the deleted knowledge package
+// Card is a stub inspiration card replacing the deleted knowledge package.
 type Card struct {
-	ID         string
-	Title      string
-	Content    string
-	Category   string
-	Tags       []string
-	Relevance  float64
-	Metadata   map[string]string
+	ID        string
+	Title     string
+	Content   string
+	Category  string
+	Tags      []string
+	Relevance float64
+	Metadata  map[string]string
 }
 
 type KnowledgeStatus struct {
@@ -48,12 +48,12 @@ type KnowledgeStatus struct {
 }
 
 type SearchOptions struct {
-	Query       string
-	Category    string
-	Categories  []string
-	Limit       int
+	Query        string
+	Category     string
+	Categories   []string
+	Limit        int
 	MinRelevance float64
-	UseCache    bool
+	UseCache     bool
 }
 
 type SearchResult struct {

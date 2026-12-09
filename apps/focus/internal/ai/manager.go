@@ -16,10 +16,10 @@ import (
 
 // Manager handles AI interactions via the shared pkg/ai Brain.
 type Manager struct {
-	brain          *ai.Brain
-	promptBuilder  *PromptBuilder
-	validator      *TaskValidator
-	cache          *cache.LRU
+	brain         *ai.Brain
+	promptBuilder *PromptBuilder
+	validator     *TaskValidator
+	cache         *cache.LRU
 }
 
 // InvalidateCache clears all cached AI suggestions. Called when tasks are mutated.
@@ -91,7 +91,7 @@ func (m *Manager) ParseTask(ctx context.Context, input string) (*ParsedTask, err
 		prompt := m.promptBuilder.BuildParsePrompt(input)
 		resp, err := m.brain.Generate(ctx, prompt, ai.WithJSONMode())
 		if err == nil {
-		cleaned := extractJSONFromResponse(resp)
+			cleaned := extractJSONFromResponse(resp)
 			// Two-phase unmarshal: LLM may return "deadline":""
 			// which fails time.Time parsing. Strip it first.
 			var raw map[string]json.RawMessage

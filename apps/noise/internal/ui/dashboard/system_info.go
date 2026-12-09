@@ -5,10 +5,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/kyanite/noise/internal/infra/db"
-	"github.com/kyanite/noise/internal/theme"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/infra/db"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // SystemStats holds the system statistics

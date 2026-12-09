@@ -6,6 +6,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/charmbracelet/bubbles/spinner"
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/ai"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/config"
 	errutil "github.com/kyanite/noise/internal/errutil"
@@ -16,10 +20,6 @@ import (
 	"github.com/kyanite/noise/internal/ui/dashboard"
 	"github.com/kyanite/noise/internal/ui/editor"
 	"github.com/kyanite/tui/aipanel"
-	"github.com/kyanite/ai"
-	"github.com/charmbracelet/bubbles/spinner"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // QuickStartConfig contains configuration for quick start mode
@@ -1296,7 +1296,6 @@ func (m *RootModel) performQuit() tea.Cmd {
 	logging.DisableTUIMode()
 	return tea.Quit
 }
-
 
 // GetCurrentSongTitle returns the title of the current song in the editor, or "" if none.
 func (m *RootModel) GetCurrentSongTitle() string {

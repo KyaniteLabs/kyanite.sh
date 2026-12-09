@@ -2,10 +2,11 @@ package cli
 
 import (
 	"fmt"
-	"github.com/kyanite/focus/pkg/styles"
 	"os"
 	"strconv"
 	"strings"
+
+	"github.com/kyanite/focus/pkg/styles"
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/config"

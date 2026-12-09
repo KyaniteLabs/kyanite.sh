@@ -3,9 +3,9 @@ package editor
 import (
 	"testing"
 
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/bubbles/textarea"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/theme"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -4,15 +4,15 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kyanite/design/icons"
-	"github.com/kyanite/noise/internal/domain"
-	"github.com/kyanite/noise/internal/infra/db"
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/bubbles/list"
 	"github.com/charmbracelet/bubbles/spinner"
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/design/icons"
+	"github.com/kyanite/noise/internal/domain"
+	"github.com/kyanite/noise/internal/infra/db"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // ManagerState represents different states of the project manager

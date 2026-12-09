@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kyanite/noise/internal/ui/editor"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/ui/editor"
 )
 
 // TestE2E_UI_Workflow runs UI-only end-to-end scenarios without a database (passes nil DB).

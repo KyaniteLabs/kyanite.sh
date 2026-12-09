@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/theme"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // EditorMetrics implementation methods

@@ -1,3 +1,4 @@
+//go:build verify
 // +build verify
 
 package main
@@ -21,10 +22,10 @@ type PlatformConfig struct {
 
 // BuildResult represents the result of a build test
 type BuildResult struct {
-	Platform string
-	Success  bool
-	Duration time.Duration
-	Error    string
+	Platform   string
+	Success    bool
+	Duration   time.Duration
+	Error      string
 	BinarySize int64
 }
 
@@ -82,7 +83,7 @@ func testBuild(platform PlatformConfig) BuildResult {
 	binaryPath := filepath.Join(buildDir, binaryName)
 
 	// Ensure build directory exists
-	if err := os.MkdirAll(buildDir, 0755); err != nil {
+	if err := os.MkdirAll(buildDir, 0o755); err != nil {
 		return BuildResult{
 			Platform: fmt.Sprintf("%s/%s", platform.GOOS, platform.GOARCH),
 			Success:  false,

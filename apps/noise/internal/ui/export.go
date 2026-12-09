@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kyanite/noise/internal/theme"
-	"github.com/kyanite/noise/internal/ui/dimension"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
+	"github.com/kyanite/noise/internal/ui/dimension"
 )
 
 // ExportFormat represents different export formats

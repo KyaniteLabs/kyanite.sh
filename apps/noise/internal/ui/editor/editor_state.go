@@ -5,14 +5,14 @@ import (
 	"strings"
 	"time"
 
+	"github.com/atotto/clipboard"
+	"github.com/charmbracelet/bubbles/textarea"
+	tea "github.com/charmbracelet/bubbletea"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/domain"
 	"github.com/kyanite/noise/internal/export"
 	"github.com/kyanite/noise/internal/infra/files"
 	"github.com/kyanite/noise/internal/logging"
-	"github.com/atotto/clipboard"
-	"github.com/charmbracelet/bubbles/textarea"
-	tea "github.com/charmbracelet/bubbletea"
 )
 
 // EditorState implementation methods

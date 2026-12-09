@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/app/ai"
 	"github.com/kyanite/noise/internal/constants"
 	"github.com/kyanite/noise/internal/logging"
 	"github.com/kyanite/noise/internal/theme"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // EditorAI implementation methods

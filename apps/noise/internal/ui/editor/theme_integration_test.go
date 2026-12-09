@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/charmbracelet/bubbles/textarea"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/config"
 	"github.com/kyanite/noise/internal/theme"
-	"github.com/charmbracelet/bubbles/textarea"
 )
 
 func TestThemeIntegrationWithLyricFeatures(t *testing.T) {

@@ -1,8 +1,8 @@
 package dashboard
 
 import (
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // LayoutConfig defines the layout configuration for different screen sizes

@@ -43,7 +43,6 @@ func ValidateTaskPriority(priority string) error {
 	return fmt.Errorf("invalid priority: %s (must be one of: %s)", priority, strings.Join(validPriorities, ", "))
 }
 
-
 func ValidateTaskCategories(categories []string) error {
 	if len(categories) > 10 {
 		return fmt.Errorf("too many categories (max 10)")
@@ -98,6 +97,7 @@ func ValidateTaskDeadline(deadline string) error {
 	}
 	return fmt.Errorf("invalid deadline format: %s", deadline)
 }
+
 func ValidateTask(task map[string]interface{}) error {
 	descVal, ok := task["description"]
 	if !ok {

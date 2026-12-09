@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/theme"
 	"github.com/kyanite/noise/internal/ui/dimension"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // StatusBarSection represents a section of the status bar

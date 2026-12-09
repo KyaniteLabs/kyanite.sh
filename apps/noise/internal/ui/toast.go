@@ -3,10 +3,10 @@ package ui
 import (
 	"time"
 
-	"github.com/kyanite/design/icons"
-	"github.com/kyanite/noise/internal/theme"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/design/icons"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // =============================================================================

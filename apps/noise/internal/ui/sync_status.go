@@ -3,10 +3,10 @@ package ui
 import (
 	"fmt"
 
-	"github.com/kyanite/noise/internal/infra/sync"
-	"github.com/kyanite/noise/internal/theme"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/infra/sync"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // SyncStatusModel displays the current PWA sync status in the status bar
