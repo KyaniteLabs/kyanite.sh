@@ -165,6 +165,8 @@ const maxRestoreFileSize = 100 << 20
 
 // RestoreBackup restores a project from a backup
 func RestoreBackup(backupPath, projectDir string) error {
+	cleanProjectDir := filepath.Clean(projectDir)
+
 	// Open zip file
 	zipReader, err := zip.OpenReader(backupPath)
 	if err != nil {
@@ -172,80 +174,111 @@ func RestoreBackup(backupPath, projectDir string) error {
 	}
 	defer func() { _ = zipReader.Close() }()
 
-	// Create temporary directory for extraction
-	tempDir := projectDir + "_restore_temp"
-	if err := os.MkdirAll(tempDir, 0o750); err != nil {
-		return fmt.Errorf("failed to create temp directory: %w", err)
+	// Fail closed on oversized declared entries before creating temp files or touching the project.
+	if err := validateBackupEntries(zipReader.File); err != nil {
+		return err
 	}
 
-	// Extract all files
+	// Create temporary directory for extraction
+	tempDir, err := os.MkdirTemp(filepath.Dir(cleanProjectDir), filepath.Base(cleanProjectDir)+"_restore_temp_*")
+	if err != nil {
+		return fmt.Errorf("failed to create temp directory: %w", err)
+	}
+	cleanupTemp := true
+	defer func() {
+		if cleanupTemp {
+			_ = os.RemoveAll(tempDir)
+		}
+	}()
+
+	// Extract all files into tempDir before touching the existing project or pre-restore backup.
 	for _, file := range zipReader.File {
-		// Create file path
-		cleanTemp := filepath.Clean(tempDir)
-		filePath := filepath.Clean(filepath.Join(cleanTemp, file.Name)) // #nosec G305 -- verified below with prefix check
-
-		// Prevent zip-slip: ensure path stays within tempDir
-		if !strings.HasPrefix(filePath, cleanTemp+string(os.PathSeparator)) {
-			_ = os.RemoveAll(tempDir)
-			return fmt.Errorf("invalid file path in backup: %s", file.Name)
-		}
-
-		// Create parent directories
-		if err := os.MkdirAll(filepath.Dir(filePath), 0o750); err != nil {
-			_ = os.RemoveAll(tempDir)
-			return fmt.Errorf("failed to create directory: %w", err)
-		}
-
-		// Skip if it's a directory
-		if file.FileInfo().IsDir() {
-			continue
-		}
-
-		// Extract file
-		srcFile, err := file.Open()
-		if err != nil {
-			_ = os.RemoveAll(tempDir)
-			return fmt.Errorf("failed to open file in backup: %w", err)
-		}
-
-		dstFile, err := os.Create(filePath) // #nosec G304 -- filePath passed zip-slip containment check
-		if err != nil {
-			_ = srcFile.Close()
-			_ = os.RemoveAll(tempDir)
-			return fmt.Errorf("failed to create file: %w", err)
-		}
-
-		_, err = io.Copy(dstFile, io.LimitReader(srcFile, maxRestoreFileSize))
-		_ = srcFile.Close()
-		closeErr := dstFile.Close()
-
-		if err != nil {
-			_ = os.RemoveAll(tempDir)
-			return fmt.Errorf("failed to extract file: %w", err)
-		}
-		if closeErr != nil {
-			_ = os.RemoveAll(tempDir)
-			return fmt.Errorf("failed to close extracted file: %w", closeErr)
+		if err := extractBackupEntry(file, tempDir); err != nil {
+			return err
 		}
 	}
 
 	// Backup current project (in case restore fails)
-	currentBackup := projectDir + "_pre_restore_backup"
-	if err := os.Rename(projectDir, currentBackup); err != nil {
-		_ = os.RemoveAll(tempDir)
+	currentBackup := cleanProjectDir + "_pre_restore_backup"
+	if err := os.Rename(cleanProjectDir, currentBackup); err != nil {
 		return fmt.Errorf("failed to backup current project: %w", err)
 	}
 
 	// Move restored project to original location
-	if err := os.Rename(tempDir, projectDir); err != nil {
+	if err := os.Rename(tempDir, cleanProjectDir); err != nil {
 		// Restore from backup on error
-		_ = os.Rename(currentBackup, projectDir)
-		_ = os.RemoveAll(tempDir)
+		if rollbackErr := os.Rename(currentBackup, cleanProjectDir); rollbackErr != nil {
+			return fmt.Errorf("failed to restore project: %w (rollback failed: %v)", err, rollbackErr)
+		}
 		return fmt.Errorf("failed to restore project: %w", err)
 	}
+	cleanupTemp = false
 
-	// Remove pre-restore backup
+	// Remove pre-restore backup only after replacement succeeds
 	_ = os.RemoveAll(currentBackup)
+
+	return nil
+}
+
+func validateBackupEntries(files []*zip.File) error {
+	for _, file := range files {
+		if file.UncompressedSize64 > maxRestoreFileSize {
+			return fmt.Errorf("backup entry %s exceeds max restore size (%d > %d bytes)", file.Name, file.UncompressedSize64, maxRestoreFileSize)
+		}
+	}
+	return nil
+}
+
+func extractBackupEntry(file *zip.File, tempDir string) error {
+	if file.UncompressedSize64 > maxRestoreFileSize {
+		return fmt.Errorf("backup entry %s exceeds max restore size (%d > %d bytes)", file.Name, file.UncompressedSize64, maxRestoreFileSize)
+	}
+
+	// Create file path
+	cleanTemp := filepath.Clean(tempDir)
+	filePath := filepath.Clean(filepath.Join(cleanTemp, file.Name)) // #nosec G305 -- verified below with prefix check
+
+	// Prevent zip-slip: ensure path stays within tempDir
+	if !strings.HasPrefix(filePath, cleanTemp+string(os.PathSeparator)) {
+		return fmt.Errorf("invalid file path in backup: %s", file.Name)
+	}
+
+	// Create parent directories
+	if err := os.MkdirAll(filepath.Dir(filePath), 0o750); err != nil {
+		return fmt.Errorf("failed to create directory: %w", err)
+	}
+
+	// Skip if it's a directory
+	if file.FileInfo().IsDir() {
+		return os.MkdirAll(filePath, 0o750)
+	}
+
+	// Extract file
+	srcFile, err := file.Open()
+	if err != nil {
+		return fmt.Errorf("failed to open file in backup: %w", err)
+	}
+
+	dstFile, err := os.Create(filePath) // #nosec G304 -- filePath passed zip-slip containment check
+	if err != nil {
+		_ = srcFile.Close()
+		return fmt.Errorf("failed to create file: %w", err)
+	}
+
+	// Read up to maxRestoreFileSize+1 bytes so spoofed headers exceeding the limit fail closed.
+	n, copyErr := io.Copy(dstFile, io.LimitReader(srcFile, maxRestoreFileSize+1))
+	_ = srcFile.Close()
+	closeErr := dstFile.Close()
+
+	if copyErr != nil {
+		return fmt.Errorf("failed to extract file: %w", copyErr)
+	}
+	if closeErr != nil {
+		return fmt.Errorf("failed to close extracted file: %w", closeErr)
+	}
+	if n > maxRestoreFileSize {
+		return fmt.Errorf("backup entry %s exceeds max restore size (%d bytes)", file.Name, maxRestoreFileSize)
+	}
 
 	return nil
 }
