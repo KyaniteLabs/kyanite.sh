@@ -126,7 +126,7 @@ type packageSource struct {
 
 func (s *packageSource) commandPaths() []string {
 	paths := map[string]string{"rootCmd": "focus"}
-	var queue = []string{"rootCmd"}
+	queue := []string{"rootCmd"}
 	for len(queue) > 0 {
 		name := queue[0]
 		queue = queue[1:]

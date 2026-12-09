@@ -9,13 +9,13 @@ This directory contains the MCP (Model Context Protocol) server implementation f
 # Using the built-in command
 focus mcp-server
 
-# Or run directly
-go run ./cmd/mcp-server
+# Or run directly from apps/focus
+cd apps/focus && go run ./cmd/focus-mcp
 ```
 
 ### Configure MCP Client
 
-Example configuration for MCP clients (like Claude Desktop, Cursor, etc.):
+Example configuration for MCP clients (like Claude Desktop, Cursor, etc.). When `focus-mcp` is installed next to `focus` (or on `PATH`), `focus mcp-server` starts from any project directory; when running from a source checkout without a prebuilt `focus-mcp`, both the repository root and `apps/focus` work:
 
 ```json
 {
@@ -23,20 +23,20 @@ Example configuration for MCP clients (like Claude Desktop, Cursor, etc.):
     "crush-golangci-lint": {
       "command": "focus",
       "args": ["mcp-server"],
-      "cwd": "C:\\Users\\Simon\\dev\\kyanite"
+      "cwd": "/path/to/kyanite.sh/apps/focus"
     }
   }
 }
 ```
 
-Or using the full path:
+Or running directly from source (`cwd` must be `apps/focus`, where `go.mod` and `cmd/focus-mcp` live):
 ```json
 {
   "mcpServers": {
     "crush-golangci-lint": {
       "command": "go",
-      "args": ["run", "./cmd/mcp-server"],
-      "cwd": "C:\\Users\\Simon\\dev\\kyanite"
+      "args": ["run", "./cmd/focus-mcp"],
+      "cwd": "/path/to/kyanite.sh/apps/focus"
     }
   }
 }
@@ -96,7 +96,7 @@ Run golangci-lint on the current directory or specific files.
 
 ## Development
 
-The MCP server is implemented in `cmd/mcp-server/main.go` and follows the MCP 2024-11-05 protocol specification. It exposes golangci-lint functionality through a standardized JSON-RPC interface that AI assistants can use to perform code quality checks.
+The MCP server is implemented in `apps/focus/cmd/focus-mcp/main.go` and follows the MCP 2024-11-05 protocol specification. It exposes golangci-lint functionality through a standardized JSON-RPC interface that AI assistants can use to perform code quality checks.
 
 Key features:
 - Full MCP protocol compliance

@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"os/exec"
-	"path/filepath"
 	"time"
 
 	"github.com/kyanite/ai"
@@ -27,8 +25,9 @@ type sessionState struct {
 func main() {
 	if len(os.Args) > 1 {
 		if os.Args[1] == "mcp-server" {
-			if err := runMCPServer(); err != nil {
+			if err := cli.RunMCPServer(); err != nil {
 				fmt.Fprintf(os.Stderr, "mcp-server error: %v\n", err)
+				os.Exit(1)
 			}
 			return
 		}
@@ -49,47 +48,6 @@ func main() {
 		fmt.Fprintf(os.Stderr, "TUI error: %v\n", err)
 		os.Exit(1)
 	}
-}
-
-func runMCPServer() error {
-	root := findRepoRoot()
-	if root == "" {
-		root, _ = os.Getwd()
-	}
-	exePath := filepath.Join(root, "mcp-server.exe")
-	if _, err := os.Stat(exePath); err == nil {
-		cmd := exec.Command(exePath)
-		cmd.Dir = root
-		cmd.Stdin = os.Stdin
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		return cmd.Run()
-	}
-	cmd := exec.Command("go", "run", "./cmd/focus-mcp")
-	cmd.Dir = root
-	cmd.Stdin = os.Stdin
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	return cmd.Run()
-}
-
-func findRepoRoot() string {
-	d, _ := os.Getwd()
-	for range 10 {
-		gm := filepath.Join(d, "go.mod")
-		mcpmain := filepath.Join(d, "cmd", "focus-mcp", "main.go")
-		if _, err := os.Stat(gm); err == nil {
-			if _, err2 := os.Stat(mcpmain); err2 == nil {
-				return d
-			}
-		}
-		n := filepath.Dir(d)
-		if n == d {
-			break
-		}
-		d = n
-	}
-	return ""
 }
 
 // Run TUI directly without CLI interference
