@@ -7,8 +7,8 @@ import (
 	"github.com/kyanite/prism/internal/palette"
 )
 
-// ExportTOML exports palette to TOML format
-func ExportTOML(p palette.Palette) string {
+// TOML exports palette to TOML format
+func TOML(p palette.Palette) string {
 
 	var sb strings.Builder
 

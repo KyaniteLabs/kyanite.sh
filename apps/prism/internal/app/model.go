@@ -1,3 +1,4 @@
+// Package app implements the root Bubble Tea application model and screen routing for prism.
 package app
 
 import (
@@ -16,13 +17,21 @@ import (
 type Screen int
 
 const (
+	// ScreenMenu selects the main menu screen.
 	ScreenMenu Screen = iota
+	// ScreenWheel selects the color wheel explorer screen.
 	ScreenWheel
+	// ScreenGenerator selects the AI/harmony palette generator screen.
 	ScreenGenerator
+	// ScreenTheory selects the color theory reference screen.
 	ScreenTheory
+	// ScreenChecker selects the WCAG contrast checker screen.
 	ScreenChecker
+	// ScreenManager selects the saved palette manager screen.
 	ScreenManager
+	// ScreenSearch selects the named color search screen.
 	ScreenSearch
+	// ScreenHelp selects the help overlay screen.
 	ScreenHelp
 )
 
@@ -180,6 +189,8 @@ func (m Model) View() string {
 		return m.managerModel.View()
 	case ScreenSearch:
 		return m.searchModel.View()
+	case ScreenHelp:
+		return ui.RenderHelp(m.ThemeManager, m.Width, m.Height)
 	default:
 		return "Unknown screen"
 	}
@@ -234,6 +245,8 @@ func (m Model) routeToScreen(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.managerModel, cmd = m.managerModel.Update(msg)
 	case ScreenSearch:
 		m.searchModel, cmd = m.searchModel.Update(msg)
+	case ScreenHelp:
+		// Help overlay intercepts input in Update before routing.
 	}
 
 	return m, cmd

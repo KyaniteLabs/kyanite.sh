@@ -22,7 +22,7 @@ func SavePalette(p palette.Palette) error {
 	}
 
 	palettesDir := filepath.Join(configDir, "palettes")
-	err = os.MkdirAll(palettesDir, 0755)
+	err = os.MkdirAll(palettesDir, 0o750)
 	if err != nil {
 		return fmt.Errorf("failed to create palettes dir: %w", err)
 	}
@@ -48,7 +48,7 @@ func LoadPalette(id string) (*palette.Palette, error) {
 	}
 
 	filename := filepath.Join(configDir, "palettes", id+".json")
-	data, err := os.ReadFile(filename)
+	data, err := os.ReadFile(filepath.Clean(filename)) // #nosec G304 -- id is validated by validID regexp
 	if err != nil {
 		return nil, fmt.Errorf("failed to read palette: %w", err)
 	}
