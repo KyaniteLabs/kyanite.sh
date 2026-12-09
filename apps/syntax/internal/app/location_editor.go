@@ -13,12 +13,19 @@ import (
 type LocationEditorField int
 
 const (
+	// FieldLocationName selects the location name field.
 	FieldLocationName LocationEditorField = iota
+	// FieldLocationType selects the location type field.
 	FieldLocationType
+	// FieldLocationRegion selects the location region field.
 	FieldLocationRegion
+	// FieldLocationClimate selects the location climate field.
 	FieldLocationClimate
+	// FieldLocationPopulation selects the location population field.
 	FieldLocationPopulation
+	// FieldLocationSignificance selects the location significance field.
 	FieldLocationSignificance
+	// FieldLocationDescription selects the location description field.
 	FieldLocationDescription
 )
 
@@ -259,7 +266,9 @@ func (m Model) saveLocationField() Model {
 	case FieldLocationPopulation:
 		// Parse population as integer
 		var pop int
-		fmt.Sscanf(value, "%d", &pop)
+		if _, err := fmt.Sscanf(value, "%d", &pop); err != nil {
+			pop = 0
+		}
 		m.CurrentLocation.Population = pop
 		m.Message = "Population updated"
 

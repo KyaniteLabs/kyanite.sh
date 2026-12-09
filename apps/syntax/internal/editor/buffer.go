@@ -1,3 +1,4 @@
+// Package editor provides a gap/line text buffer with undo/redo command history.
 package editor
 
 import (
@@ -44,6 +45,7 @@ type InsertRuneCommand struct {
 	Timestamp time.Time
 }
 
+// Undo reverts the rune insertion on the buffer.
 func (c *InsertRuneCommand) Undo(b *Buffer) {
 	if c.Line < 0 || c.Line >= len(b.lines) {
 		return
@@ -57,6 +59,7 @@ func (c *InsertRuneCommand) Undo(b *Buffer) {
 	b.cursorCol = c.PrevCol
 }
 
+// Redo re-applies the rune insertion on the buffer.
 func (c *InsertRuneCommand) Redo(b *Buffer) {
 	if c.Line < 0 || c.Line >= len(b.lines) {
 		return
@@ -69,6 +72,7 @@ func (c *InsertRuneCommand) Redo(b *Buffer) {
 	b.cursorCol = c.Col + len(string(c.Rune))
 }
 
+// GetCursor returns the cursor position immediately after the inserted rune.
 func (c *InsertRuneCommand) GetCursor() (line, col int) {
 	return c.Line, c.Col + len(string(c.Rune))
 }
@@ -83,6 +87,7 @@ type InsertNewlineCommand struct {
 	Timestamp time.Time
 }
 
+// Undo merges the split newline back into a single line.
 func (c *InsertNewlineCommand) Undo(b *Buffer) {
 	if c.Line < 0 || c.Line >= len(b.lines) || c.Line+1 >= len(b.lines) {
 		return
@@ -94,6 +99,7 @@ func (c *InsertNewlineCommand) Undo(b *Buffer) {
 	b.cursorCol = c.PrevCol
 }
 
+// Redo splits the line again at the recorded cursor column.
 func (c *InsertNewlineCommand) Redo(b *Buffer) {
 	if c.Line < 0 || c.Line >= len(b.lines) {
 		return
@@ -106,6 +112,7 @@ func (c *InsertNewlineCommand) Redo(b *Buffer) {
 	b.cursorCol = 0
 }
 
+// GetCursor returns the cursor position at the start of the inserted line.
 func (c *InsertNewlineCommand) GetCursor() (line, col int) {
 	return c.Line + 1, 0
 }
@@ -137,6 +144,7 @@ type ReplaceAllCommand struct {
 	Timestamp time.Time
 }
 
+// Undo restores the deleted character or un-merged line split.
 func (c *DeleteCharCommand) Undo(b *Buffer) {
 	if c.WasMerge {
 		// Un-merge lines
@@ -165,6 +173,7 @@ func (c *DeleteCharCommand) Undo(b *Buffer) {
 	}
 }
 
+// Redo re-applies the character deletion or line merge.
 func (c *DeleteCharCommand) Redo(b *Buffer) {
 	if c.WasMerge {
 		// Re-merge lines
@@ -191,6 +200,7 @@ func (c *DeleteCharCommand) Redo(b *Buffer) {
 	}
 }
 
+// GetCursor returns the cursor position after the deletion.
 func (c *DeleteCharCommand) GetCursor() (line, col int) {
 	if c.WasMerge {
 		return c.Line, len(c.PrevLine)
@@ -198,6 +208,7 @@ func (c *DeleteCharCommand) GetCursor() (line, col int) {
 	return c.Line, c.Col - c.RuneWidth
 }
 
+// Undo restores the original lines modified by the bulk replace.
 func (c *ReplaceAllCommand) Undo(b *Buffer) {
 	// Restore original line contents in reverse order
 	for i := len(c.Replacements) - 1; i >= 0; i-- {
@@ -210,6 +221,7 @@ func (c *ReplaceAllCommand) Undo(b *Buffer) {
 	b.cursorCol = c.PrevCol
 }
 
+// Redo re-applies all stored text replacements.
 func (c *ReplaceAllCommand) Redo(b *Buffer) {
 	// Re-apply all replacements
 	for _, repl := range c.Replacements {
@@ -222,6 +234,7 @@ func (c *ReplaceAllCommand) Redo(b *Buffer) {
 	}
 }
 
+// GetCursor returns the cursor position saved prior to the bulk replace.
 func (c *ReplaceAllCommand) GetCursor() (line, col int) {
 	return c.PrevLine, c.PrevCol
 }
@@ -420,7 +433,7 @@ func (b *Buffer) DeleteChar() {
 	}
 }
 
-// MoveCursor moves the cursor
+// MoveCursorUp moves the cursor up one line, clamping the column to line length.
 func (b *Buffer) MoveCursorUp() {
 	if b.cursorLine > 0 {
 		b.cursorLine--
@@ -430,6 +443,7 @@ func (b *Buffer) MoveCursorUp() {
 	}
 }
 
+// MoveCursorDown moves the cursor down one line, clamping the column to line length.
 func (b *Buffer) MoveCursorDown() {
 	if b.cursorLine < len(b.lines)-1 {
 		b.cursorLine++
@@ -439,6 +453,7 @@ func (b *Buffer) MoveCursorDown() {
 	}
 }
 
+// MoveCursorLeft moves the cursor one byte left or wraps to the end of the previous line.
 func (b *Buffer) MoveCursorLeft() {
 	if b.cursorCol > 0 {
 		b.cursorCol--
@@ -449,6 +464,7 @@ func (b *Buffer) MoveCursorLeft() {
 	}
 }
 
+// MoveCursorRight moves the cursor one byte right or wraps to the start of the next line.
 func (b *Buffer) MoveCursorRight() {
 	if b.cursorCol < len(b.lines[b.cursorLine]) {
 		b.cursorCol++

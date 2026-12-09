@@ -1,3 +1,4 @@
+// Package utils provides deterministic sorting and lookup helpers for story entities.
 package utils
 
 import (
@@ -56,8 +57,8 @@ func GetLocationAtIndex(locations map[string]*location.Location, index int) *loc
 	return locList[index]
 }
 
-// FindSceneByID returns the scene ID for a scene at the given index after sorting
-// Returns empty string if index is out of bounds
+// FindSceneIDAtIndex returns the scene ID for a scene at the given index after sorting.
+// Returns empty string if index is out of bounds.
 func FindSceneIDAtIndex(scenes map[string]*scene.Scene, index int) string {
 	sc := GetSceneAtIndex(scenes, index)
 	if sc == nil {

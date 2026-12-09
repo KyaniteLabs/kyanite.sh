@@ -12,9 +12,13 @@ import (
 type EditorMode int
 
 const (
+	// EditorModeNormal handles navigation and commands.
 	EditorModeNormal EditorMode = iota
+	// EditorModeInsert inserts typed characters into the buffer.
 	EditorModeInsert
+	// EditorModeSearch prompts for text search queries.
 	EditorModeSearch
+	// EditorModeReplace prompts for find-and-replace input.
 	EditorModeReplace
 )
 
@@ -97,6 +101,8 @@ func (m Model) viewTextEditor() string {
 	// Status bar
 	mode := "NORMAL"
 	switch m.EditorMode {
+	case EditorModeNormal:
+		mode = "NORMAL"
 	case EditorModeInsert:
 		mode = "INSERT"
 	case EditorModeSearch:
@@ -493,7 +499,8 @@ func (m Model) handleTextEditorKeys(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	}
 
 	// Mode switching
-	if m.EditorMode == EditorModeNormal {
+	switch m.EditorMode {
+	case EditorModeNormal:
 		switch msg.String() {
 		case "i":
 			m.EditorMode = EditorModeInsert
@@ -555,7 +562,7 @@ func (m Model) handleTextEditorKeys(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			}
 			return m, nil
 		}
-	} else if m.EditorMode == EditorModeInsert {
+	case EditorModeInsert:
 		switch msg.String() {
 		case "esc":
 			m.EditorMode = EditorModeNormal
@@ -591,6 +598,8 @@ func (m Model) handleTextEditorKeys(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				return m, nil
 			}
 		}
+	case EditorModeSearch, EditorModeReplace:
+		// Search and replace prompts are handled while m.InputMode is true above.
 	}
 
 	return m, nil

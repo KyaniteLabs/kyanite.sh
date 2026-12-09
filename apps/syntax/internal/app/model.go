@@ -22,20 +22,35 @@ import (
 type Screen int
 
 const (
+	// ScreenWelcome renders the welcome landing screen.
 	ScreenWelcome Screen = iota
+	// ScreenProjectList renders the story project list.
 	ScreenProjectList
+	// ScreenEditor renders the main project dashboard.
 	ScreenEditor
+	// ScreenCharacters renders the character browser.
 	ScreenCharacters
+	// ScreenScenes renders the scene browser.
 	ScreenScenes
+	// ScreenLocations renders the location browser.
 	ScreenLocations
+	// ScreenLocationEditor renders the location editor form.
 	ScreenLocationEditor
+	// ScreenTextEditor renders the prose split-pane editor.
 	ScreenTextEditor
+	// ScreenHelp renders the keyboard shortcuts help view.
 	ScreenHelp
+	// ScreenStats renders story statistics.
 	ScreenStats
+	// ScreenExport renders project export options.
 	ScreenExport
+	// ScreenAISuggestion renders AI prose suggestions.
 	ScreenAISuggestion
+	// ScreenRelationshipMap renders character relationships.
 	ScreenRelationshipMap
+	// ScreenSceneValidation renders structural scene checks.
 	ScreenSceneValidation
+	// ScreenBackups renders backup and restore controls.
 	ScreenBackups
 )
 
@@ -117,8 +132,11 @@ type Model struct {
 type SaveStatus int
 
 const (
+	// SaveStatusSaved indicates all changes are written to disk.
 	SaveStatusSaved SaveStatus = iota
+	// SaveStatusSaving indicates a save operation is in progress.
 	SaveStatusSaving
+	// SaveStatusUnsaved indicates the buffer has unsaved edits.
 	SaveStatusUnsaved
 )
 
@@ -280,26 +298,28 @@ func (m *Model) ensureDataLoaded() {
 
 	switch m.CurrentScreen {
 	case ScreenScenes, ScreenSceneValidation:
-		if m.CurrentProject.Scenes == nil || len(m.CurrentProject.Scenes) == 0 {
+		if len(m.CurrentProject.Scenes) == 0 {
 			scenes, err := storage.LoadAllScenes(m.CurrentProject.Directory)
 			if err == nil {
 				m.CurrentProject.Scenes = scenes
 			}
 		}
 	case ScreenCharacters, ScreenRelationshipMap:
-		if m.CurrentProject.Characters == nil || len(m.CurrentProject.Characters) == 0 {
+		if len(m.CurrentProject.Characters) == 0 {
 			chars, err := storage.LoadAllCharacters(m.CurrentProject.Directory)
 			if err == nil {
 				m.CurrentProject.Characters = chars
 			}
 		}
 	case ScreenLocations:
-		if m.CurrentProject.Locations == nil || len(m.CurrentProject.Locations) == 0 {
+		if len(m.CurrentProject.Locations) == 0 {
 			locs, err := storage.LoadAllLocations(m.CurrentProject.Directory)
 			if err == nil {
 				m.CurrentProject.Locations = locs
 			}
 		}
+	case ScreenWelcome, ScreenProjectList, ScreenEditor, ScreenLocationEditor, ScreenTextEditor, ScreenHelp, ScreenStats, ScreenExport, ScreenAISuggestion, ScreenBackups:
+		// These screens reuse already-loaded project state.
 	}
 }
 

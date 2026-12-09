@@ -26,7 +26,7 @@ func LoadConfig() (*AppConfig, error) {
 		}, nil
 	}
 
-	data, err := os.ReadFile(configPath)
+	data, err := os.ReadFile(filepath.Clean(configPath)) // #nosec G304 -- configPath sits inside GetConfigDir()
 	if err != nil {
 		return nil, fmt.Errorf("failed to read config: %w", err)
 	}

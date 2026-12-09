@@ -10,12 +10,17 @@ import (
 	"github.com/kyanite/syntax/internal/export"
 )
 
+// ExportFormat identifies a supported project export output format.
 type ExportFormat int
 
 const (
+	// ExportMarkdown exports the manuscript as Markdown.
 	ExportMarkdown ExportFormat = iota
+	// ExportHTML exports the manuscript as standalone HTML.
 	ExportHTML
+	// ExportPDF exports the manuscript as a typeset PDF document.
 	ExportPDF
+	// ExportDOCX exports the manuscript as a Word DOCX archive.
 	ExportDOCX
 )
 
@@ -123,22 +128,22 @@ func (m Model) performExport() (tea.Model, tea.Cmd) {
 
 	switch m.SelectedIndex {
 	case 0: // Markdown
-		data, err = export.ExportMarkdown(m.CurrentProject, m.CurrentProject.Scenes)
+		data, err = export.Markdown(m.CurrentProject, m.CurrentProject.Scenes)
 		format = "markdown"
 		filename = fmt.Sprintf("%s.md", sanitizeFilename(m.CurrentProject.Title))
 
 	case 1: // HTML
-		data, err = export.ExportHTML(m.CurrentProject, m.CurrentProject.Scenes)
+		data, err = export.HTML(m.CurrentProject, m.CurrentProject.Scenes)
 		format = "html"
 		filename = fmt.Sprintf("%s.html", sanitizeFilename(m.CurrentProject.Title))
 
 	case 2: // PDF
-		data, err = export.ExportPDF(m.CurrentProject, m.CurrentProject.Scenes)
+		data, err = export.PDF(m.CurrentProject, m.CurrentProject.Scenes)
 		format = "pdf"
 		filename = fmt.Sprintf("%s.pdf", sanitizeFilename(m.CurrentProject.Title))
 
 	case 3: // DOCX
-		data, err = export.ExportDOCX(m.CurrentProject, m.CurrentProject.Scenes)
+		data, err = export.DOCX(m.CurrentProject, m.CurrentProject.Scenes)
 		format = "docx"
 		filename = fmt.Sprintf("%s.docx", sanitizeFilename(m.CurrentProject.Title))
 
@@ -154,13 +159,13 @@ func (m Model) performExport() (tea.Model, tea.Cmd) {
 
 	// Determine output path
 	outputDir := filepath.Join(m.CurrentProject.Directory, "exports")
-	if err := os.MkdirAll(outputDir, 0755); err != nil {
+	if err := os.MkdirAll(outputDir, 0o750); err != nil {
 		m.Error = fmt.Errorf("failed to create export directory: %w", err)
 		return m, nil
 	}
 
 	outputPath := filepath.Join(outputDir, filename)
-	if err := os.WriteFile(outputPath, data, 0644); err != nil {
+	if err := os.WriteFile(outputPath, data, 0o600); err != nil {
 		m.Error = fmt.Errorf("failed to write export file: %w", err)
 		return m, nil
 	}

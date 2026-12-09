@@ -1,3 +1,4 @@
+// Command syntax runs the syntax.sh fiction writing and worldbuilding TUI.
 package main
 
 import (
