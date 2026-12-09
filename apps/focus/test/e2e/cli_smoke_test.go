@@ -129,6 +129,15 @@ func buildFocus(t *testing.T) (bin, home string) {
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("go build ./cmd/focus failed: %v\n%s", err, out)
 	}
+	mcpBin := filepath.Join(outDir, "focus-mcp")
+	if runtime.GOOS == "windows" {
+		mcpBin += ".exe"
+	}
+	mcpCmd := exec.Command("go", "build", "-o", mcpBin, "./cmd/focus-mcp")
+	mcpCmd.Dir = moduleRoot
+	if out, err := mcpCmd.CombinedOutput(); err != nil {
+		t.Fatalf("go build ./cmd/focus-mcp failed: %v\n%s", err, out)
+	}
 	return bin, t.TempDir()
 }
 
