@@ -7,14 +7,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kyanite/noise/internal/app/theory"
-	"github.com/kyanite/noise/internal/logging"
-	"github.com/kyanite/noise/internal/theme"
-	"github.com/kyanite/noise/internal/ui/dimension"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/glamour"
 	"github.com/charmbracelet/harmonica"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/app/theory"
+	"github.com/kyanite/noise/internal/logging"
+	"github.com/kyanite/noise/internal/theme"
+	"github.com/kyanite/noise/internal/ui/dimension"
 )
 
 // scrollTickMsg is sent to update scroll animation

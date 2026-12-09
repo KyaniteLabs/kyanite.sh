@@ -6,13 +6,13 @@ import (
 	"github.com/kyanite/prism/internal/palette"
 )
 
-// ExportJSON exports palette to JSON format
-func ExportJSON(p palette.Palette) ([]byte, error) {
+// JSON exports palette to JSON format
+func JSON(p palette.Palette) ([]byte, error) {
 	// Format matches PRD specification (RFC 8259 compliant)
 	return json.MarshalIndent(p, "", "  ")
 }
 
-// ExportJSONCompact exports palette to compact JSON
-func ExportJSONCompact(p palette.Palette) ([]byte, error) {
+// JSONCompact exports palette to compact JSON
+func JSONCompact(p palette.Palette) ([]byte, error) {
 	return json.Marshal(p)
 }

@@ -3,13 +3,13 @@ package editor
 import (
 	"time"
 
+	"github.com/charmbracelet/bubbles/textarea"
+	tea "github.com/charmbracelet/bubbletea"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/app/ai"
 	"github.com/kyanite/noise/internal/domain"
 	"github.com/kyanite/noise/internal/export"
 	"github.com/kyanite/noise/internal/infra/files"
-	"github.com/charmbracelet/bubbles/textarea"
-	tea "github.com/charmbracelet/bubbletea"
 )
 
 // EditorMode represents the different editing modes for rapid prototyping

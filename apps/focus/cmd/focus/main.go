@@ -18,10 +18,10 @@ import (
 
 // sessionState holds serializable focus session state for Brain persistence.
 type sessionState struct {
-	TaskCount    int        `json:"task_count"`
-	CurrentView  string     `json:"current_view"`
-	StartedAt    time.Time  `json:"started_at"`
-	CompletedAt  *time.Time `json:"completed_at,omitempty"`
+	TaskCount   int        `json:"task_count"`
+	CurrentView string     `json:"current_view"`
+	StartedAt   time.Time  `json:"started_at"`
+	CompletedAt *time.Time `json:"completed_at,omitempty"`
 }
 
 func main() {

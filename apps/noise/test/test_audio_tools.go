@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kyanite/noise/internal/ui"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/ui"
 )
 
 // TestAudioModelCreation tests that the audio model can be created successfully

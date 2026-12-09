@@ -1,10 +1,14 @@
+// Package spellcheck integrates optional aspell checking and suggestions for syntax.
 package spellcheck
 
 import (
 	"bufio"
 	"os/exec"
+	"regexp"
 	"strings"
 )
+
+var validLanguageCode = regexp.MustCompile(`^[A-Za-z0-9_.-]+$`)
 
 // Checker provides spell checking functionality
 type Checker struct {
@@ -47,8 +51,11 @@ func (c *Checker) CheckWord(word string) bool {
 		return true
 	}
 
+	if !validLanguageCode.MatchString(c.language) {
+		return true
+	}
 	// Check if aspell is available
-	cmd := exec.Command("aspell", "-a", "-l", c.language)
+	cmd := exec.Command("aspell", "-a", "-l", c.language) // #nosec G204 -- fixed aspell binary and validated language code
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		return true // Assume correct if spell checker unavailable
@@ -61,11 +68,14 @@ func (c *Checker) CheckWord(word string) bool {
 	if err := cmd.Start(); err != nil {
 		return true // Spell checker not available
 	}
-	defer cmd.Wait()
+	defer func() { _ = cmd.Wait() }()
 
 	// Send word to aspell
-	stdin.Write([]byte(word + "\n"))
-	stdin.Close()
+	if _, err := stdin.Write([]byte(word + "\n")); err != nil {
+		_ = stdin.Close()
+		return true
+	}
+	_ = stdin.Close()
 
 	// Read response
 	scanner := bufio.NewScanner(stdout)
@@ -89,7 +99,10 @@ func (c *Checker) GetSuggestions(word string) []string {
 		return nil
 	}
 
-	cmd := exec.Command("aspell", "-a", "-l", c.language)
+	if !validLanguageCode.MatchString(c.language) {
+		return nil
+	}
+	cmd := exec.Command("aspell", "-a", "-l", c.language) // #nosec G204 -- fixed aspell binary and validated language code
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		return nil
@@ -102,10 +115,13 @@ func (c *Checker) GetSuggestions(word string) []string {
 	if err := cmd.Start(); err != nil {
 		return nil
 	}
-	defer cmd.Wait()
+	defer func() { _ = cmd.Wait() }()
 
-	stdin.Write([]byte(word + "\n"))
-	stdin.Close()
+	if _, err := stdin.Write([]byte(word + "\n")); err != nil {
+		_ = stdin.Close()
+		return nil
+	}
+	_ = stdin.Close()
 
 	var suggestions []string
 	scanner := bufio.NewScanner(stdout)

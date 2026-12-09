@@ -1,3 +1,4 @@
+// Package theme wraps shared design themes with prism-specific conveniences.
 package theme
 
 import "github.com/kyanite/design"

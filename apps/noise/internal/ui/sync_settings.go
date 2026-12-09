@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"strings"
 
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/config"
 	"github.com/kyanite/noise/internal/infra/sync"
 	"github.com/kyanite/noise/internal/theme"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // SyncSettingsModel manages PWA sync settings

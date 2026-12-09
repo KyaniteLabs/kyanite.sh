@@ -28,12 +28,12 @@ func TestSimpleColorWorkflow(t *testing.T) {
 	t.Logf("Min contrast: %.2f, ok: %v", minContrast, ok)
 
 	// Export
-	jsonData, _ := export.ExportJSON(pal)
+	jsonData, _ := export.JSON(pal)
 	if len(jsonData) == 0 {
 		t.Error("JSON export should produce data")
 	}
 
-	css := export.ExportCSS(pal)
+	css := export.CSS(pal)
 	if len(css) == 0 {
 		t.Error("CSS export should produce data")
 	}

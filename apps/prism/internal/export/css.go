@@ -1,3 +1,4 @@
+// Package export serializes palettes to JSON, CSS, TOML, and Kyanite theme formats.
 package export
 
 import (
@@ -7,8 +8,8 @@ import (
 	"github.com/kyanite/prism/internal/palette"
 )
 
-// ExportCSS exports palette as CSS custom properties
-func ExportCSS(p palette.Palette) string {
+// CSS exports palette as CSS custom properties
+func CSS(p palette.Palette) string {
 	// Format: CSS variables with both hex and RGB values
 
 	var sb strings.Builder

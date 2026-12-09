@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/charmbracelet/bubbles/help"
@@ -128,9 +127,6 @@ type MainModel struct {
 	audioEnabled  bool
 	workDuration  time.Duration
 	breakDuration time.Duration
-
-	// Mutex for protecting concurrent access to shared fields
-	mu sync.RWMutex
 
 	// Calendar management (temporarily disabled)
 	// calendarView     calendar.ViewMode
@@ -2306,6 +2302,7 @@ func (m *MainModel) buildAIQuery(query string) string {
 		recentTasks, query,
 	)
 }
+
 func StartMainDashboard(tasks []DashboardTask) error {
 	// Kyanite Suite Dashboard Initialization
 	fmt.Println("🌌 Kyanite Suite - focus.sh Dashboard")

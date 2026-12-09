@@ -9,8 +9,8 @@ import (
 	"github.com/kyanite/syntax/internal/story"
 )
 
-// ExportPDF exports the project to a PDF file
-func ExportPDF(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
+// PDF exports the project to a PDF file.
+func PDF(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
 	// Create new PDF with letter size
 	pdf := gofpdf.New("P", "mm", "Letter", "")
 	pdf.SetAutoPageBreak(true, 15)

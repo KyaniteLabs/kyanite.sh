@@ -1,3 +1,4 @@
+// Package scene defines scene data models, sorting, and compilation checks for syntax.
 package scene
 
 import (
@@ -210,9 +211,10 @@ func (r *CompilationReport) Summary() string {
 	errorCount := 0
 	warningCount := 0
 	for _, issue := range r.Issues {
-		if issue.Severity == "error" {
+		switch issue.Severity {
+		case "error":
 			errorCount++
-		} else if issue.Severity == "warning" {
+		case "warning":
 			warningCount++
 		}
 	}

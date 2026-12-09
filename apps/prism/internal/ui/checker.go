@@ -1,3 +1,4 @@
+// Package ui provides Bubble Tea screen models for prism.
 package ui
 
 import (

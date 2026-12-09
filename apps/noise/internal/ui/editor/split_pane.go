@@ -6,16 +6,16 @@ import (
 	"sort"
 
 	"github.com/kyanite/noise/internal/app"
-// agent package removed
+	// agent package removed
+	"github.com/charmbracelet/bubbles/textarea"
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/config"
 	"github.com/kyanite/noise/internal/domain"
 	"github.com/kyanite/noise/internal/infra/db"
 	"github.com/kyanite/noise/internal/infra/files"
 	"github.com/kyanite/noise/internal/logging"
 	"github.com/kyanite/noise/internal/theme"
-	"github.com/charmbracelet/bubbles/textarea"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // Screen represents different screens in the application (local copy to avoid import cycle)
@@ -226,11 +226,6 @@ func (m *SplitPaneModel) Update(msg tea.Msg) (*SplitPaneModel, tea.Cmd) {
 		}
 		m.lastUpdateLength = len(editorContent)
 
-		// Notify Muse agent of content changes for context tracking
-		if m.museAgent != nil && editorContent != currentContent {
-   // m.museAgent.OnContentChange(editorContent)  // agent removed
-		}
-
 		if m.previewPane.GetRealtimeManager() != nil {
 			m.previewPane.GetRealtimeManager().UpdateContent(editorContent, ChangeSourceEditor)
 		} else {
@@ -410,7 +405,6 @@ func (m *SplitPaneModel) SetCurrentSong(song *domain.Song) {
 		m.editorPane.SetText(song.RawContent)
 	}
 }
-
 
 // GetCurrentSong returns the current song being edited, or nil if none.
 func (m *SplitPaneModel) GetCurrentSong() *domain.Song {

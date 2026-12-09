@@ -249,7 +249,7 @@ func TestBackupsDeleteConfirmedByYes(t *testing.T) {
 
 	res, _ := m.handleBackupsKeys(runeKey("d"))
 	res, _ = res.(Model).handleBackupsKeys(runeKey("y"))
-	res, _ = res.(Model).handleBackupsKeys(enterKey)
+	_, _ = res.(Model).handleBackupsKeys(enterKey)
 
 	backups, err := backup.ListBackups(dir)
 	if err != nil {

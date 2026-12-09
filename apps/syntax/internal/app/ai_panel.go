@@ -1,3 +1,4 @@
+// Package app implements the root Bubble Tea TUI and screen views for syntax.
 package app
 
 import (

@@ -1,3 +1,4 @@
+// Package ai defines AI writing suggestion types and configuration for syntax.
 package ai
 
 import "time"
@@ -6,10 +7,15 @@ import "time"
 type SuggestionType int
 
 const (
+	// SuggestionContinue continues the current scene prose.
 	SuggestionContinue SuggestionType = iota
+	// SuggestionImprove suggests prose revisions.
 	SuggestionImprove
+	// SuggestionDialogue drafts character dialogue.
 	SuggestionDialogue
+	// SuggestionDescription drafts setting or sensory description.
 	SuggestionDescription
+	// SuggestionCharacter suggests character development ideas.
 	SuggestionCharacter
 )
 

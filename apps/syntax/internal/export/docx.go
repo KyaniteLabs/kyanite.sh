@@ -1,3 +1,4 @@
+// Package export renders syntax story projects to Markdown, HTML, PDF, and DOCX.
 package export
 
 import (
@@ -10,8 +11,8 @@ import (
 	"github.com/kyanite/syntax/internal/story"
 )
 
-// ExportDOCX exports the project to a DOCX file
-func ExportDOCX(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
+// DOCX exports the project to a DOCX file.
+func DOCX(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
 	// Sort scenes by chapter and scene number
 	sortedScenes := scene.SortScenes(scenes)
 
@@ -19,10 +20,10 @@ func ExportDOCX(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 	var content strings.Builder
 
 	// Title
-	content.WriteString(fmt.Sprintf(`<w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:b/><w:sz w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="48"/></w:rPr><w:t>%s</w:t></w:r></w:p>`, xmlEscape(project.Title)))
+	fmt.Fprintf(&content, `<w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:b/><w:sz w:val="48"/></w:rPr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="48"/></w:rPr><w:t>%s</w:t></w:r></w:p>`, xmlEscape(project.Title))
 
 	// Author
-	content.WriteString(fmt.Sprintf(`<w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:i/><w:sz w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:i/><w:sz w:val="32"/></w:rPr><w:t>by %s</w:t></w:r></w:p>`, xmlEscape(project.Author)))
+	fmt.Fprintf(&content, `<w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:i/><w:sz w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:i/><w:sz w:val="32"/></w:rPr><w:t>by %s</w:t></w:r></w:p>`, xmlEscape(project.Author))
 
 	// Empty paragraph
 	content.WriteString(`<w:p><w:pPr/></w:p>`)
@@ -37,13 +38,13 @@ func ExportDOCX(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 			content.WriteString(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`)
 
 			// Chapter title
-			content.WriteString(fmt.Sprintf(`<w:p><w:pPr><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="36"/></w:rPr><w:t>Chapter %d</w:t></w:r></w:p>`, currentChapter))
+			fmt.Fprintf(&content, `<w:p><w:pPr><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="36"/></w:rPr><w:t>Chapter %d</w:t></w:r></w:p>`, currentChapter)
 			content.WriteString(`<w:p><w:pPr/></w:p>`)
 		}
 
 		// Scene name
 		if sc.Name != "" {
-			content.WriteString(fmt.Sprintf(`<w:p><w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>%s</w:t></w:r></w:p>`, xmlEscape(sc.Name)))
+			fmt.Fprintf(&content, `<w:p><w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>%s</w:t></w:r></w:p>`, xmlEscape(sc.Name))
 			content.WriteString(`<w:p><w:pPr/></w:p>`)
 		}
 
@@ -53,7 +54,7 @@ func ExportDOCX(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 			if strings.TrimSpace(para) == "" {
 				continue
 			}
-			content.WriteString(fmt.Sprintf(`<w:p><w:r><w:t xml:space="preserve">%s</w:t></w:r></w:p>`, xmlEscape(strings.TrimSpace(para))))
+			fmt.Fprintf(&content, `<w:p><w:r><w:t xml:space="preserve">%s</w:t></w:r></w:p>`, xmlEscape(strings.TrimSpace(para)))
 		}
 
 		content.WriteString(`<w:p><w:pPr/></w:p>`)
@@ -69,10 +70,10 @@ func ExportDOCX(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 		totalWords += sc.WordCount
 	}
 
-	content.WriteString(fmt.Sprintf(`<w:p><w:r><w:t>Total Scenes: %d</w:t></w:r></w:p>`, len(sortedScenes)))
-	content.WriteString(fmt.Sprintf(`<w:p><w:r><w:t>Total Words: %d</w:t></w:r></w:p>`, totalWords))
-	content.WriteString(fmt.Sprintf(`<w:p><w:r><w:t>Total Characters: %d</w:t></w:r></w:p>`, project.TotalCharacters))
-	content.WriteString(fmt.Sprintf(`<w:p><w:r><w:t>Total Locations: %d</w:t></w:r></w:p>`, project.TotalLocations))
+	fmt.Fprintf(&content, `<w:p><w:r><w:t>Total Scenes: %d</w:t></w:r></w:p>`, len(sortedScenes))
+	fmt.Fprintf(&content, `<w:p><w:r><w:t>Total Words: %d</w:t></w:r></w:p>`, totalWords)
+	fmt.Fprintf(&content, `<w:p><w:r><w:t>Total Characters: %d</w:t></w:r></w:p>`, project.TotalCharacters)
+	fmt.Fprintf(&content, `<w:p><w:r><w:t>Total Locations: %d</w:t></w:r></w:p>`, project.TotalLocations)
 
 	// Create DOCX structure
 	var buf bytes.Buffer

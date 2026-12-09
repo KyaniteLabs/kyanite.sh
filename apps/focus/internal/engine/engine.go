@@ -43,7 +43,8 @@ func New(repo repository.Repository) *Engine {
 // SetAIManager sets the AI manager for cache invalidation
 func (e *Engine) SetAIManager(aiManager interface {
 	InvalidateCache()
-}) {
+},
+) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	e.aiManager = aiManager

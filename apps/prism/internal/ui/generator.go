@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"regexp"
 	"strings"
 	"time"
 
@@ -37,9 +36,13 @@ type A11yAnalysis struct {
 type AIMode int
 
 const (
+	// AIModeNone indicates AI input is inactive.
 	AIModeNone AIMode = iota
+	// AIModePalette generates a named color palette from a prompt.
 	AIModePalette
+	// AIModeMood generates mood-matched palettes from a description.
 	AIModeMood
+	// AIModeA11y evaluates and repairs color accessibility.
 	AIModeA11y
 )
 
@@ -275,18 +278,18 @@ func (m *GeneratorModel) exportPalette() {
 
 	switch m.selectedExport {
 	case 0: // JSON
-		data, exportErr := export.ExportJSON(*m.generatedPalette)
+		data, exportErr := export.JSON(*m.generatedPalette)
 		if exportErr != nil {
 			err = exportErr
 		} else {
 			output = string(data)
 		}
 	case 1: // CSS
-		output = export.ExportCSS(*m.generatedPalette)
+		output = export.CSS(*m.generatedPalette)
 	case 2: // TOML
-		output = export.ExportTOML(*m.generatedPalette)
+		output = export.TOML(*m.generatedPalette)
 	case 3: // Kyanite
-		data, exportErr := export.ExportTheme(*m.generatedPalette)
+		data, exportErr := export.Theme(*m.generatedPalette)
 		if exportErr != nil {
 			err = exportErr
 		} else {
@@ -376,20 +379,22 @@ func (m GeneratorModel) View() string {
 	if m.aiInputMode {
 		modeLabel := "AI Palette"
 		switch m.aiMode {
+		case AIModeNone, AIModePalette:
+			modeLabel = "AI Palette"
 		case AIModeMood:
 			modeLabel = "AI Mood"
 		case AIModeA11y:
 			modeLabel = "AI A11y"
 		}
 
-		hint := "describe your palette"
+		var hint string
 		switch m.aiMode {
+		case AIModeNone, AIModePalette:
+			hint = "describe your palette (prefix mood: or a11y: to switch mode)"
 		case AIModeMood:
 			hint = "describe the mood"
 		case AIModeA11y:
 			hint = "paste colors to check"
-		default:
-			hint = "describe your palette (prefix mood: or a11y: to switch mode)"
 		}
 
 		b.WriteString(styles.Secondary.Render(fmt.Sprintf("◆ %s — %s:", modeLabel, hint)))
@@ -502,15 +507,15 @@ func (m GeneratorModel) handleAIInput(key string) (GeneratorModel, tea.Cmd) {
 		m.aiMode = resolvedMode
 
 		switch m.aiMode {
+		case AIModeNone, AIModePalette:
+			m.status = "Generating AI palette…"
+			return m, m.generateWithAI(input)
 		case AIModeMood:
 			m.status = "Generating mood palettes…"
 			return m, m.generateMoodWithAI(input)
 		case AIModeA11y:
 			m.status = "Analyzing accessibility…"
 			return m, m.generateA11yWithAI(input)
-		default:
-			m.status = "Generating AI palette…"
-			return m, m.generateWithAI(input)
 		}
 	case "esc":
 		m.aiInputMode = false
@@ -529,9 +534,6 @@ func (m GeneratorModel) handleAIInput(key string) (GeneratorModel, tea.Cmd) {
 	}
 	return m, nil
 }
-
-// hexRegex matches hex color codes like #FF5733
-var hexRegex = regexp.MustCompile(`#[0-9A-Fa-f]{6}`)
 
 // paletteResult is the JSON shape returned by PrismPalettePrompt.
 type paletteResult struct {

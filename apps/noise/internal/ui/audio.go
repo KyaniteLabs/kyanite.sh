@@ -5,10 +5,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/bubbles/stopwatch"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // AudioTool represents different audio tools available

@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // ContentChangeEvent represents a content change event

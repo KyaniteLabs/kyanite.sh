@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kyanite/noise/internal/config"
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/bubbles/key"
 	"github.com/charmbracelet/bubbles/list"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/config"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // SettingsCategory represents different categories of settings

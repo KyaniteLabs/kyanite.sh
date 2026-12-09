@@ -25,7 +25,7 @@ func TestExportIntegration(t *testing.T) {
 	pal := createTestPalette()
 
 	t.Run("ExportJSON", func(t *testing.T) {
-		data, err := ExportJSON(*pal)
+		data, err := JSON(*pal)
 		if err != nil {
 			t.Fatalf("ExportJSON failed: %v", err)
 		}
@@ -58,7 +58,7 @@ func TestExportIntegration(t *testing.T) {
 	})
 
 	t.Run("ExportJSONCompact", func(t *testing.T) {
-		data, err := ExportJSONCompact(*pal)
+		data, err := JSONCompact(*pal)
 		if err != nil {
 			t.Fatalf("ExportJSONCompact failed: %v", err)
 		}
@@ -77,7 +77,7 @@ func TestExportIntegration(t *testing.T) {
 	})
 
 	t.Run("ExportCSS", func(t *testing.T) {
-		css := ExportCSS(*pal)
+		css := CSS(*pal)
 
 		// Verify CSS structure
 		if !strings.Contains(css, ":root {") {
@@ -118,7 +118,7 @@ func TestExportIntegration(t *testing.T) {
 	})
 
 	t.Run("ExportTOML", func(t *testing.T) {
-		toml := ExportTOML(*pal)
+		toml := TOML(*pal)
 
 		// Verify TOML structure
 		if !strings.Contains(toml, "name =") {
@@ -151,7 +151,7 @@ func TestExportIntegration(t *testing.T) {
 	})
 
 	t.Run("ExportTheme", func(t *testing.T) {
-		data, err := ExportTheme(*pal)
+		data, err := Theme(*pal)
 		if err != nil {
 			t.Fatalf("ExportTheme failed: %v", err)
 		}
@@ -203,11 +203,11 @@ func TestExportIntegration(t *testing.T) {
 func TestExportFormatsComparison(t *testing.T) {
 	pal := createTestPalette()
 
-	jsonData, _ := ExportJSON(*pal)
-	jsonCompact, _ := ExportJSONCompact(*pal)
-	css := ExportCSS(*pal)
-	toml := ExportTOML(*pal)
-	theme, _ := ExportTheme(*pal)
+	jsonData, _ := JSON(*pal)
+	jsonCompact, _ := JSONCompact(*pal)
+	css := CSS(*pal)
+	toml := TOML(*pal)
+	theme, _ := Theme(*pal)
 
 	// All formats should contain the palette name
 	formats := map[string]string{
@@ -254,7 +254,7 @@ func TestExportEdgeCases(t *testing.T) {
 		}
 
 		// JSON export should work with empty colors
-		jsonData, err := ExportJSON(*emptyPal)
+		jsonData, err := JSON(*emptyPal)
 		if err != nil {
 			t.Errorf("ExportJSON should handle empty palette: %v", err)
 		}
@@ -269,19 +269,19 @@ func TestExportEdgeCases(t *testing.T) {
 		}
 
 		// CSS export should work
-		css := ExportCSS(*emptyPal)
+		css := CSS(*emptyPal)
 		if !strings.Contains(css, ":root {") {
 			t.Error("CSS should still have :root even with empty palette")
 		}
 
 		// TOML export should work
-		toml := ExportTOML(*emptyPal)
+		toml := TOML(*emptyPal)
 		if !strings.Contains(toml, "name =") {
 			t.Error("TOML should contain name even with empty palette")
 		}
 
 		// Theme export should work
-		_, err = ExportTheme(*emptyPal)
+		_, err = Theme(*emptyPal)
 		if err != nil {
 			t.Errorf("ExportTheme should handle empty palette: %v", err)
 		}
@@ -298,12 +298,12 @@ func TestExportEdgeCases(t *testing.T) {
 			UpdatedAt:   time.Now(),
 		}
 
-		css := ExportCSS(*singlePal)
+		css := CSS(*singlePal)
 		if !strings.Contains(css, "--color-primary: #FF0000") {
 			t.Error("CSS should contain the single color")
 		}
 
-		toml := ExportTOML(*singlePal)
+		toml := TOML(*singlePal)
 		colorCount := strings.Count(toml, "[[colors]]")
 		if colorCount != 1 {
 			t.Errorf("TOML should have exactly 1 color, got %d", colorCount)
@@ -317,7 +317,7 @@ func TestExportEdgeCases(t *testing.T) {
 		pal.Description = "Test 'description' with symbols"
 
 		// JSON should handle special characters
-		jsonData, err := ExportJSON(pal)
+		jsonData, err := JSON(pal)
 		if err != nil {
 			t.Fatalf("ExportJSON should handle special characters: %v", err)
 		}
@@ -329,7 +329,7 @@ func TestExportEdgeCases(t *testing.T) {
 		}
 
 		// CSS should handle special characters in comments
-		css := ExportCSS(pal)
+		css := CSS(pal)
 		if !strings.Contains(css, "Test") {
 			t.Error("CSS should contain the palette name")
 		}
@@ -353,17 +353,17 @@ func TestExportEdgeCases(t *testing.T) {
 		}
 
 		// All exports should handle large palette
-		_, err := ExportJSON(*largePal)
+		_, err := JSON(*largePal)
 		if err != nil {
 			t.Errorf("ExportJSON should handle large palette: %v", err)
 		}
 
-		css := ExportCSS(*largePal)
+		css := CSS(*largePal)
 		if len(css) == 0 {
 			t.Error("CSS export should produce output for large palette")
 		}
 
-		toml := ExportTOML(*largePal)
+		toml := TOML(*largePal)
 		colorCount := strings.Count(toml, "[[colors]]")
 		if colorCount != 20 {
 			t.Errorf("TOML should have 20 colors, got %d", colorCount)
@@ -376,7 +376,7 @@ func TestExportRoundTrip(t *testing.T) {
 	originalPal := createTestPalette()
 
 	// Export to JSON
-	jsonData, err := ExportJSON(*originalPal)
+	jsonData, err := JSON(*originalPal)
 	if err != nil {
 		t.Fatalf("ExportJSON failed: %v", err)
 	}

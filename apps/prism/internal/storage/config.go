@@ -1,3 +1,4 @@
+// Package storage handles configuration, saved palettes, and atomic file writes for prism.
 package storage
 
 import (
@@ -49,7 +50,7 @@ func LoadConfig() (*Config, error) {
 	}
 
 	// Read config file
-	data, err := os.ReadFile(configPath)
+	data, err := os.ReadFile(filepath.Clean(configPath)) // #nosec G304 -- path is derived from UserConfigDir
 	if err != nil {
 		return DefaultConfig(), fmt.Errorf("failed to read config: %w", err)
 	}
@@ -71,7 +72,7 @@ func SaveConfig(cfg *Config) error {
 	}
 
 	// Ensure config directory exists
-	if err := os.MkdirAll(configDir, 0755); err != nil {
+	if err := os.MkdirAll(configDir, 0o750); err != nil {
 		return fmt.Errorf("failed to create config directory: %w", err)
 	}
 

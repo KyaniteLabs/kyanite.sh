@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/ui/editor"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // TestStatusBarModelCreation tests the creation of a status bar model

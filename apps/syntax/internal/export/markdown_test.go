@@ -8,7 +8,7 @@ import (
 	"github.com/kyanite/syntax/internal/story"
 )
 
-func TestExportMarkdown(t *testing.T) {
+func TestMarkdown(t *testing.T) {
 	project := &story.Project{
 		Title:  "Test Novel",
 		Author: "Test Author",
@@ -42,7 +42,7 @@ func TestExportMarkdown(t *testing.T) {
 		},
 	}
 
-	data, err := ExportMarkdown(project, scenes)
+	data, err := Markdown(project, scenes)
 	if err != nil {
 		t.Fatalf("ExportMarkdown failed: %v", err)
 	}
@@ -101,7 +101,7 @@ func TestExportMarkdown(t *testing.T) {
 	}
 }
 
-func TestExportHTML(t *testing.T) {
+func TestHTML(t *testing.T) {
 	project := &story.Project{
 		Title:  "Test Novel",
 		Author: "Test Author",
@@ -119,7 +119,7 @@ func TestExportHTML(t *testing.T) {
 		},
 	}
 
-	data, err := ExportHTML(project, scenes)
+	data, err := HTML(project, scenes)
 	if err != nil {
 		t.Fatalf("ExportHTML failed: %v", err)
 	}
@@ -184,7 +184,7 @@ func TestExportMarkdownEmptyScenes(t *testing.T) {
 
 	scenes := map[string]*scene.Scene{}
 
-	data, err := ExportMarkdown(project, scenes)
+	data, err := Markdown(project, scenes)
 	if err != nil {
 		t.Fatalf("ExportMarkdown failed with empty scenes: %v", err)
 	}
@@ -232,7 +232,7 @@ func TestSceneSorting(t *testing.T) {
 		},
 	}
 
-	data, err := ExportMarkdown(project, scenes)
+	data, err := Markdown(project, scenes)
 	if err != nil {
 		t.Fatalf("ExportMarkdown failed: %v", err)
 	}
@@ -249,7 +249,7 @@ func TestSceneSorting(t *testing.T) {
 	}
 
 	// Verify correct order
-	if !(firstPos < secondPos && secondPos < thirdPos) {
+	if firstPos >= secondPos || secondPos >= thirdPos {
 		t.Error("Scenes are not in correct order")
 	}
 }

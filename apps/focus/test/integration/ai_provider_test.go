@@ -58,16 +58,16 @@ func TestAIProviderIntegration(t *testing.T) {
 					t.Fatal("Expected parsed task, got nil")
 				}
 
-			// LLM output is nondeterministic — only verify a valid result structure
-			// Skip if LLM didn't assign a priority (it falls back to basicParse which may not set it)
-			if result.Priority == "" {
-				t.Skip("LLM returned empty priority — nondeterministic, skipping")
-			}
+				// LLM output is nondeterministic — only verify a valid result structure
+				// Skip if LLM didn't assign a priority (it falls back to basicParse which may not set it)
+				if result.Priority == "" {
+					t.Skip("LLM returned empty priority — nondeterministic, skipping")
+				}
 
-			validPriorities := map[string]bool{"high": true, "medium": true, "low": true}
-			if !validPriorities[result.Priority] {
-				t.Errorf("Priority %q is not a recognized value (high/medium/low)", result.Priority)
-			}
+				validPriorities := map[string]bool{"high": true, "medium": true, "low": true}
+				if !validPriorities[result.Priority] {
+					t.Errorf("Priority %q is not a recognized value (high/medium/low)", result.Priority)
+				}
 			})
 		}
 	})
@@ -93,10 +93,10 @@ func TestAIProviderIntegration(t *testing.T) {
 					t.Fatal("Expected parsed task, got nil")
 				}
 
-			// LLM output is nondeterministic — skip if no categories
-			if len(result.Categories) == 0 {
-				t.Skip("LLM returned no categories — nondeterministic, skipping")
-			}
+				// LLM output is nondeterministic — skip if no categories
+				if len(result.Categories) == 0 {
+					t.Skip("LLM returned no categories — nondeterministic, skipping")
+				}
 			})
 		}
 	})

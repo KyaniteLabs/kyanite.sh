@@ -27,13 +27,20 @@ type Palette struct {
 type HarmonyRule string
 
 const (
-	Monochromatic      HarmonyRule = "monochromatic"
-	Complementary      HarmonyRule = "complementary"
-	Analogous          HarmonyRule = "analogous"
-	Triadic            HarmonyRule = "triadic"
-	Tetradic           HarmonyRule = "tetradic"
+	// Monochromatic varies saturation and lightness of a single base hue.
+	Monochromatic HarmonyRule = "monochromatic"
+	// Complementary pairs opposing hues across the color wheel.
+	Complementary HarmonyRule = "complementary"
+	// Analogous selects neighboring hues on the color wheel.
+	Analogous HarmonyRule = "analogous"
+	// Triadic spaces three hues evenly around the color wheel.
+	Triadic HarmonyRule = "triadic"
+	// Tetradic forms two complementary hue pairs (rectangular harmony).
+	Tetradic HarmonyRule = "tetradic"
+	// SplitComplementary pairs a base hue with two hues adjacent to its complement.
 	SplitComplementary HarmonyRule = "split_complementary"
-	Square             HarmonyRule = "square"
+	// Square spaces four hues at 90-degree intervals around the wheel.
+	Square HarmonyRule = "square"
 )
 
 // AllRules returns all available harmony rules

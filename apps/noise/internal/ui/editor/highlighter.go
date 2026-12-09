@@ -4,8 +4,8 @@ import (
 	"regexp"
 	"sort"
 
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // MarkdownElement represents a highlighted markdown element.

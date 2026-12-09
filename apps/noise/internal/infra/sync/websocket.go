@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kyanite/noise/internal/logging"
 	"github.com/gorilla/websocket"
+	"github.com/kyanite/noise/internal/logging"
 )
 
 var upgrader = websocket.Upgrader{

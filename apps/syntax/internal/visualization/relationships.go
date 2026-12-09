@@ -1,3 +1,4 @@
+// Package visualization renders ASCII character relationship maps and matrices.
 package visualization
 
 import (
@@ -87,7 +88,7 @@ func GenerateRelationshipMap(characters map[string]*character.Character) string 
 				relType := truncate(rel.Type, 15)
 				targetName := truncate(relatedChar.Name, 15)
 
-				b.WriteString(fmt.Sprintf("%s: %s [%s]\n", relType, targetName, tension))
+				fmt.Fprintf(&b, "%s: %s [%s]\n", relType, targetName, tension)
 			}
 			b.WriteString("\n")
 		} else {
@@ -130,7 +131,7 @@ func GenerateRelationshipMatrix(characters map[string]*character.Character) stri
 	b.WriteString("         ")
 	for _, char := range charList {
 		abbrev := getAbbreviation(char.Name)
-		b.WriteString(fmt.Sprintf("│ %s ", abbrev))
+		fmt.Fprintf(&b, "│ %s ", abbrev)
 	}
 	b.WriteString("│\n")
 
@@ -144,7 +145,7 @@ func GenerateRelationshipMatrix(characters map[string]*character.Character) stri
 	// Rows
 	for _, fromChar := range charList {
 		abbrev := getAbbreviation(fromChar.Name)
-		b.WriteString(fmt.Sprintf("%-8s ", abbrev))
+		fmt.Fprintf(&b, "%-8s ", abbrev)
 
 		for _, toChar := range charList {
 			b.WriteString("│ ")

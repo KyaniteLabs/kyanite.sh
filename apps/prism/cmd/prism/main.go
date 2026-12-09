@@ -1,3 +1,4 @@
+// Command prism runs the prism.sh color palette generator and WCAG checker TUI.
 package main
 
 import (

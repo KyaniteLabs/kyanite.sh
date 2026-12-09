@@ -43,7 +43,7 @@ func SaveScene(projectDir string, sc *scene.Scene) error {
 	if sc.Content != "" {
 		buf.WriteString(sc.Content)
 	} else {
-		buf.WriteString(fmt.Sprintf("# Chapter %d, Scene %d: %s\n\n", sc.Chapter, sc.SceneNumber, sc.Name))
+		fmt.Fprintf(&buf, "# Chapter %d, Scene %d: %s\n\n", sc.Chapter, sc.SceneNumber, sc.Name)
 		buf.WriteString("(Start writing your scene here...)\n")
 	}
 
@@ -56,7 +56,7 @@ func SaveScene(projectDir string, sc *scene.Scene) error {
 func LoadScene(projectDir, sceneID string) (*scene.Scene, error) {
 	scenePath := filepath.Join(projectDir, "scenes", sceneID+".md")
 
-	data, err := os.ReadFile(scenePath)
+	data, err := os.ReadFile(filepath.Clean(scenePath)) // #nosec G304 -- scenePath joins projectDir and sceneID+".md"
 	if err != nil {
 		return nil, fmt.Errorf("failed to read scene file: %w", err)
 	}

@@ -7,13 +7,13 @@ import (
 	"os"
 	"time"
 
+	tea "github.com/charmbracelet/bubbletea"
 	"github.com/kyanite/ai"
 	"github.com/kyanite/appnames"
 	kyaniteconfig "github.com/kyanite/config"
 	"github.com/kyanite/noise/internal/config"
 	"github.com/kyanite/noise/internal/logging"
 	"github.com/kyanite/noise/internal/ui"
-	tea "github.com/charmbracelet/bubbletea"
 )
 
 var (

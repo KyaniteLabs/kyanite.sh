@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"time"
 
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/design/icons"
 	"github.com/kyanite/noise/internal/infra/db"
 	"github.com/kyanite/noise/internal/theme"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // RecentItem represents a recent work item (song or project)

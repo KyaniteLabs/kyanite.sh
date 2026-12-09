@@ -75,6 +75,7 @@ func (a *brainLLMAdapter) Generate(ctx context.Context, model, prompt string, op
 func newBrainLLMAdapter(b *ai.Brain) *brainLLMAdapter {
 	return &brainLLMAdapter{brain: b}
 }
+
 // Brain returns the underlying *ai.Brain for session/memory/AI operations.
 func (s *AIService) Brain() *ai.Brain {
 	return s.brain

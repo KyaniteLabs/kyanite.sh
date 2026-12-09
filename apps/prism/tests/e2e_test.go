@@ -78,7 +78,7 @@ func TestE2E_CreateAndExportPalette(t *testing.T) {
 	t.Logf("Saved palette with ID: %s", pal.ID)
 
 	// Step 6: Export to CSS for use in website
-	cssOutput := export.ExportCSS(pal)
+	cssOutput := export.CSS(pal)
 	cssFile := filepath.Join(tmpDir, "palette.css")
 	err = os.WriteFile(cssFile, []byte(cssOutput), 0644)
 	if err != nil {
@@ -87,7 +87,7 @@ func TestE2E_CreateAndExportPalette(t *testing.T) {
 	t.Logf("Exported to CSS: %s", cssFile)
 
 	// Step 7: Export to JSON for backup
-	jsonOutput, err := export.ExportJSON(pal)
+	jsonOutput, err := export.JSON(pal)
 	if err != nil {
 		t.Fatalf("Failed to export JSON: %v", err)
 	}
@@ -179,7 +179,7 @@ func TestE2E_CompareMultiplePalettes(t *testing.T) {
 
 	// User decides on complementary, exports it
 	chosenPalette := results["complementary"]
-	cssOutput := export.ExportCSS(*chosenPalette)
+	cssOutput := export.CSS(*chosenPalette)
 
 	if !strings.Contains(cssOutput, "--color-primary:") {
 		t.Error("CSS export should contain color variables")
@@ -235,7 +235,7 @@ func TestE2E_ColorModificationWorkflow(t *testing.T) {
 	}
 
 	// Export for use
-	tomlOutput := export.ExportTOML(pal)
+	tomlOutput := export.TOML(pal)
 	if !strings.Contains(tomlOutput, "harmony_rule") {
 		t.Error("TOML export should contain harmony_rule")
 	}
@@ -267,7 +267,7 @@ func TestE2E_ThemeCreation(t *testing.T) {
 	}
 
 	// Export as theme
-	themeData, err := export.ExportTheme(pal)
+	themeData, err := export.Theme(pal)
 	if err != nil {
 		t.Fatalf("Failed to export theme: %v", err)
 	}
@@ -289,14 +289,14 @@ func TestE2E_ThemeCreation(t *testing.T) {
 	}
 
 	// Also export as CSS for web
-	cssData := export.ExportCSS(pal)
+	cssData := export.CSS(pal)
 	cssFile := filepath.Join(tmpDir, "theme.css")
 	if err := os.WriteFile(cssFile, []byte(cssData), 0644); err != nil {
 		t.Fatalf("Failed to write CSS theme: %v", err)
 	}
 
 	// And JSON for config
-	jsonData, err := export.ExportJSON(pal)
+	jsonData, err := export.JSON(pal)
 	if err != nil {
 		t.Fatalf("Failed to export JSON theme: %v", err)
 	}
@@ -375,7 +375,7 @@ func TestE2E_AccessibilityFocusedWorkflow(t *testing.T) {
 	}
 
 	// Export for use
-	cssOutput := export.ExportCSS(*accessiblePalette)
+	cssOutput := export.CSS(*accessiblePalette)
 	if !strings.Contains(cssOutput, "/* Accessible") {
 		t.Error("CSS should note this is an accessible palette")
 	}
@@ -455,7 +455,7 @@ func TestE2E_BulkPaletteManagement(t *testing.T) {
 
 	for _, pal := range remainingPalettes {
 		// Export to multiple formats
-		jsonData, err := export.ExportJSON(pal)
+		jsonData, err := export.JSON(pal)
 		if err != nil {
 			t.Fatalf("Failed to export palette JSON: %v", err)
 		}
@@ -464,7 +464,7 @@ func TestE2E_BulkPaletteManagement(t *testing.T) {
 			t.Fatalf("Failed to write palette JSON: %v", err)
 		}
 
-		cssData := export.ExportCSS(pal)
+		cssData := export.CSS(pal)
 		cssFile := filepath.Join(exportDir, pal.ID+".css")
 		if err := os.WriteFile(cssFile, []byte(cssData), 0644); err != nil {
 			t.Fatalf("Failed to write palette CSS: %v", err)

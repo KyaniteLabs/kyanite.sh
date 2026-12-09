@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"strings"
 	"time"
-
 )
 
 // QuickIdeaMode represents the supported AI assistance modes.

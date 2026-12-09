@@ -1,9 +1,9 @@
 package editor
 
 import (
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/theme"
 	"github.com/kyanite/noise/internal/ui/dimension"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // DraftLayout represents the layout for draft mode

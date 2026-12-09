@@ -1,3 +1,4 @@
+// Package clipboard provides cross-platform clipboard copy helpers for prism.
 package clipboard
 
 import (

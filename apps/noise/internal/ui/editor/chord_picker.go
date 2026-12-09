@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/constants"
 	"github.com/kyanite/noise/internal/data"
 	"github.com/kyanite/noise/internal/theme"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // chordPickerModel handles the chord picker UI component

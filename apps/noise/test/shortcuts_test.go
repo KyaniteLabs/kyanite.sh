@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kyanite/noise/internal/ui/editor"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/ui/editor"
 )
 
 // containsString checks if a string contains a substring

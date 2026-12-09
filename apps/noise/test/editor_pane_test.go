@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/charmbracelet/bubbles/textarea"
+	tea "github.com/charmbracelet/bubbletea"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/domain"
 	"github.com/kyanite/noise/internal/infra/db"
 	"github.com/kyanite/noise/internal/ui/editor"
-	"github.com/charmbracelet/bubbles/textarea"
-	tea "github.com/charmbracelet/bubbletea"
 )
 
 // TestEditorPaneModelCreation tests the creation of an editor pane model

@@ -39,7 +39,7 @@ func SaveLocation(projectDir string, loc *location.Location) error {
 	if loc.Description != "" {
 		buf.WriteString(loc.Description)
 	} else {
-		buf.WriteString(fmt.Sprintf("# %s\n\n", loc.Name))
+		fmt.Fprintf(&buf, "# %s\n\n", loc.Name)
 		buf.WriteString("(Add location description here...)\n")
 	}
 
@@ -52,7 +52,7 @@ func SaveLocation(projectDir string, loc *location.Location) error {
 func LoadLocation(projectDir, locationID string) (*location.Location, error) {
 	locPath := filepath.Join(projectDir, "locations", locationID+".md")
 
-	data, err := os.ReadFile(locPath)
+	data, err := os.ReadFile(filepath.Clean(locPath)) // #nosec G304 -- locPath joins projectDir and locationID+".md"
 	if err != nil {
 		return nil, fmt.Errorf("failed to read location file: %w", err)
 	}

@@ -1,3 +1,4 @@
+// Package character defines story character types and metadata for syntax.
 package character
 
 import "time"

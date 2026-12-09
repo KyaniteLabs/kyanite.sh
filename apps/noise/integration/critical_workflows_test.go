@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
+	tea "github.com/charmbracelet/bubbletea"
 	"github.com/kyanite/noise/internal/app"
 	"github.com/kyanite/noise/internal/infra/db"
 	"github.com/kyanite/noise/internal/infra/files"
 	"github.com/kyanite/noise/internal/ui/editor"
-	tea "github.com/charmbracelet/bubbletea"
 )
 
 // TestEditorAutosaveEndToEnd covers creating a song, autosaving content, and recovering it.

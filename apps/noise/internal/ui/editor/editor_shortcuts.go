@@ -3,8 +3,8 @@ package editor
 import (
 	"path/filepath"
 
-	"github.com/kyanite/noise/internal/logging"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/kyanite/noise/internal/logging"
 )
 
 // EditorShortcuts implementation methods

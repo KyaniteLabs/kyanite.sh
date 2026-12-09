@@ -1,3 +1,4 @@
+// Package location defines story location and setting types for syntax.
 package location
 
 import "time"

@@ -8,10 +8,13 @@ import (
 	"github.com/kyanite/syntax/internal/visualization"
 )
 
+// MapViewMode selects the character relationship rendering style.
 type MapViewMode int
 
 const (
+	// MapViewDetailed renders box-and-arrow relationship cards.
 	MapViewDetailed MapViewMode = iota
+	// MapViewMatrix renders a compact tabular matrix.
 	MapViewMatrix
 )
 

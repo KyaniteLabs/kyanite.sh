@@ -14,13 +14,13 @@ type NamedColor struct {
 	Hex  string `json:"hex"`
 }
 
-// ColorDatabase holds all named colors
-type ColorDatabase struct {
+// database holds all named colors
+type database struct {
 	Colors []NamedColor `json:"colors"`
 }
 
 var (
-	db *ColorDatabase
+	db *database
 	mu sync.RWMutex
 )
 
@@ -33,7 +33,7 @@ func LoadNamedColors() error {
 		return nil // Already loaded
 	}
 
-	db = &ColorDatabase{}
+	db = &database{}
 	err := json.Unmarshal(data.ColorsJSON, db)
 	if err != nil {
 		return err
@@ -44,7 +44,7 @@ func LoadNamedColors() error {
 
 // ensureDB ensures the color database is loaded and returns it with an active RLock.
 // The caller must defer mu.RUnlock().
-func ensureDB() (*ColorDatabase, error) {
+func ensureDB() (*database, error) {
 	mu.RLock()
 	if db != nil {
 		return db, nil

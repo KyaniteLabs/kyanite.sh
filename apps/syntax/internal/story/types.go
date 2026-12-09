@@ -1,3 +1,4 @@
+// Package story defines top-level story project structures for syntax.
 package story
 
 import (

@@ -9,17 +9,17 @@ import (
 	"github.com/kyanite/syntax/internal/story"
 )
 
-// ExportMarkdown exports the project to a single Markdown file
-func ExportMarkdown(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
+// Markdown exports the project to a single Markdown file.
+func Markdown(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
 	var b strings.Builder
 
 	// Title page
-	b.WriteString(fmt.Sprintf("# %s\n\n", project.Title))
+	fmt.Fprintf(&b, "# %s\n\n", project.Title)
 	if project.Author != "" {
-		b.WriteString(fmt.Sprintf("**by %s**\n\n", project.Author))
+		fmt.Fprintf(&b, "**by %s**\n\n", project.Author)
 	}
 	if project.Genre != "" {
-		b.WriteString(fmt.Sprintf("*%s*\n\n", project.Genre))
+		fmt.Fprintf(&b, "*%s*\n\n", project.Genre)
 	}
 	b.WriteString("---\n\n")
 
@@ -31,12 +31,12 @@ func ExportMarkdown(project *story.Project, scenes map[string]*scene.Scene) ([]b
 	for _, sc := range sceneList {
 		if sc.Chapter != currentChapter {
 			currentChapter = sc.Chapter
-			b.WriteString(fmt.Sprintf("# Chapter %d\n\n", currentChapter))
+			fmt.Fprintf(&b, "# Chapter %d\n\n", currentChapter)
 		}
 
 		// Scene heading (optional)
 		if sc.Name != "" {
-			b.WriteString(fmt.Sprintf("## %s\n\n", sc.Name))
+			fmt.Fprintf(&b, "## %s\n\n", sc.Name)
 		}
 
 		// Scene content
@@ -48,19 +48,19 @@ func ExportMarkdown(project *story.Project, scenes map[string]*scene.Scene) ([]b
 	// Stats footer
 	b.WriteString("\n\n")
 	b.WriteString("## Story Statistics\n\n")
-	b.WriteString(fmt.Sprintf("- Total Scenes: %d\n", len(scenes)))
+	fmt.Fprintf(&b, "- Total Scenes: %d\n", len(scenes))
 	totalWords := 0
 	for _, sc := range scenes {
 		totalWords += sc.WordCount
 	}
-	b.WriteString(fmt.Sprintf("- Total Words: %d\n", totalWords))
-	b.WriteString(fmt.Sprintf("- Exported: %s\n", time.Now().Format("2006-01-02 15:04:05")))
+	fmt.Fprintf(&b, "- Total Words: %d\n", totalWords)
+	fmt.Fprintf(&b, "- Exported: %s\n", time.Now().Format("2006-01-02 15:04:05"))
 
 	return []byte(b.String()), nil
 }
 
-// ExportHTML exports the project to HTML
-func ExportHTML(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
+// HTML exports the project to HTML.
+func HTML(project *story.Project, scenes map[string]*scene.Scene) ([]byte, error) {
 	var b strings.Builder
 
 	// HTML header
@@ -69,7 +69,7 @@ func ExportHTML(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 	b.WriteString("<head>\n")
 	b.WriteString("  <meta charset=\"UTF-8\">\n")
 	b.WriteString("  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n")
-	b.WriteString(fmt.Sprintf("  <title>%s</title>\n", project.Title))
+	fmt.Fprintf(&b, "  <title>%s</title>\n", project.Title)
 	b.WriteString("  <style>\n")
 	b.WriteString(`
     body {
@@ -94,12 +94,12 @@ func ExportHTML(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 	b.WriteString("<body>\n")
 
 	// Title page
-	b.WriteString(fmt.Sprintf("  <h1>%s</h1>\n", project.Title))
+	fmt.Fprintf(&b, "  <h1>%s</h1>\n", project.Title)
 	if project.Author != "" {
-		b.WriteString(fmt.Sprintf("  <p class=\"author\">by %s</p>\n", project.Author))
+		fmt.Fprintf(&b, "  <p class=\"author\">by %s</p>\n", project.Author)
 	}
 	if project.Genre != "" {
-		b.WriteString(fmt.Sprintf("  <p class=\"genre\">%s</p>\n", project.Genre))
+		fmt.Fprintf(&b, "  <p class=\"genre\">%s</p>\n", project.Genre)
 	}
 	b.WriteString("  <hr>\n\n")
 
@@ -113,11 +113,11 @@ func ExportHTML(project *story.Project, scenes map[string]*scene.Scene) ([]byte,
 			if currentChapter > 1 {
 				b.WriteString("  <div class=\"chapter-break\"></div>\n")
 			}
-			b.WriteString(fmt.Sprintf("  <h2>Chapter %d</h2>\n", currentChapter))
+			fmt.Fprintf(&b, "  <h2>Chapter %d</h2>\n", currentChapter)
 		}
 
 		if sc.Name != "" {
-			b.WriteString(fmt.Sprintf("  <h3>%s</h3>\n", sc.Name))
+			fmt.Fprintf(&b, "  <h3>%s</h3>\n", sc.Name)
 		}
 
 		// Convert markdown to HTML (simple version)
@@ -139,15 +139,15 @@ func simpleMarkdownToHTML(md string) string {
 
 	for _, line := range lines {
 		if strings.HasPrefix(line, "# ") {
-			result.WriteString(fmt.Sprintf("  <h1>%s</h1>\n", strings.TrimPrefix(line, "# ")))
+			fmt.Fprintf(&result, "  <h1>%s</h1>\n", strings.TrimPrefix(line, "# "))
 		} else if strings.HasPrefix(line, "## ") {
-			result.WriteString(fmt.Sprintf("  <h2>%s</h2>\n", strings.TrimPrefix(line, "## ")))
+			fmt.Fprintf(&result, "  <h2>%s</h2>\n", strings.TrimPrefix(line, "## "))
 		} else if strings.HasPrefix(line, "### ") {
-			result.WriteString(fmt.Sprintf("  <h3>%s</h3>\n", strings.TrimPrefix(line, "### ")))
+			fmt.Fprintf(&result, "  <h3>%s</h3>\n", strings.TrimPrefix(line, "### "))
 		} else if strings.TrimSpace(line) == "" {
 			result.WriteString("  <br>\n")
 		} else {
-			result.WriteString(fmt.Sprintf("  <p>%s</p>\n", line))
+			fmt.Fprintf(&result, "  <p>%s</p>\n", line)
 		}
 	}
 

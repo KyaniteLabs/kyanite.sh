@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // splashSubtitleReadyMsg triggers the subtitle animation after a delay

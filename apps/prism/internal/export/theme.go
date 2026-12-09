@@ -14,8 +14,8 @@ type KyaniteTheme struct {
 	Theme          map[string]string `json:"theme"`
 }
 
-// ExportTheme exports palette in Kyanite theme format
-func ExportTheme(p palette.Palette) ([]byte, error) {
+// Theme exports palette in Kyanite theme format
+func Theme(p palette.Palette) ([]byte, error) {
 
 	theme := KyaniteTheme{
 		Name:           p.Name,

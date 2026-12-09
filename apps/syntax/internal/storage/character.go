@@ -1,3 +1,4 @@
+// Package storage persists syntax projects, characters, locations, scenes, and config to disk.
 package storage
 
 import (
@@ -39,7 +40,7 @@ func SaveCharacter(projectDir string, char *character.Character) error {
 	if char.Bio != "" {
 		buf.WriteString(char.Bio)
 	} else {
-		buf.WriteString(fmt.Sprintf("# %s - Character Biography\n\n", char.Name))
+		fmt.Fprintf(&buf, "# %s - Character Biography\n\n", char.Name)
 		buf.WriteString("(Add character biography here...)\n")
 	}
 
@@ -52,7 +53,7 @@ func SaveCharacter(projectDir string, char *character.Character) error {
 func LoadCharacter(projectDir, characterID string) (*character.Character, error) {
 	charPath := filepath.Join(projectDir, "characters", characterID+".md")
 
-	data, err := os.ReadFile(charPath)
+	data, err := os.ReadFile(filepath.Clean(charPath)) // #nosec G304 -- charPath joins projectDir and characterID+".md"
 	if err != nil {
 		return nil, fmt.Errorf("failed to read character file: %w", err)
 	}

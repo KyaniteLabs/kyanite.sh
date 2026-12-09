@@ -13,6 +13,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+// Version identifies the on-disk project metadata format version.
 const Version = "1.0.0"
 
 // CreateProject creates a new project with the given title
@@ -78,7 +79,7 @@ func LoadProject(projectID string) (*story.Project, error) {
 
 	// Load metadata
 	metadataPath := filepath.Join(projectDir, "metadata.yaml")
-	data, err := os.ReadFile(metadataPath)
+	data, err := os.ReadFile(filepath.Clean(metadataPath)) // #nosec G304 -- projectID passed validateProjectID()
 	if err != nil {
 		return nil, fmt.Errorf("failed to read metadata: %w", err)
 	}

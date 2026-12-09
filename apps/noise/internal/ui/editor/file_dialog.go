@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kyanite/noise/internal/logging"
-	"github.com/kyanite/noise/internal/theme"
 	"github.com/charmbracelet/bubbles/list"
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/logging"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // FileDialogType represents the type of file dialog

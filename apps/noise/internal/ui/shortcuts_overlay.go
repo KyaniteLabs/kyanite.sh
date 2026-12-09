@@ -3,9 +3,9 @@ package ui
 import (
 	"strings"
 
-	"github.com/kyanite/noise/internal/theme"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/kyanite/noise/internal/theme"
 )
 
 // =============================================================================

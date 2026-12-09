@@ -95,21 +95,21 @@ func TestCursorMovement(t *testing.T) {
 
 	// Move down
 	buf.MoveCursorDown()
-	line, col = buf.CursorPosition()
+	line, _ = buf.CursorPosition()
 	if line != 1 {
 		t.Errorf("Expected cursor at line 1, got %d", line)
 	}
 
 	// Move left
 	buf.MoveCursorLeft()
-	line, col = buf.CursorPosition()
+	_, col = buf.CursorPosition()
 	if col != 0 {
 		t.Errorf("Expected cursor at col 0, got %d", col)
 	}
 
 	// Move up
 	buf.MoveCursorUp()
-	line, col = buf.CursorPosition()
+	line, _ = buf.CursorPosition()
 	if line != 0 {
 		t.Errorf("Expected cursor at line 0, got %d", line)
 	}
